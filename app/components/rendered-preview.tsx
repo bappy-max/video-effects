@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import type { ElementDefinition } from "../../elements/registry";
-import previews from "../../elements/previews.json";
-
-const previewsBySlug = new Map(Object.entries(previews));
 
 export const RenderedPreview = ({
   definition,
@@ -11,7 +8,10 @@ export const RenderedPreview = ({
   definition: ElementDefinition;
   playing: boolean;
 }) => {
-  const assets = previewsBySlug.get(definition.slug);
+  // preview.mp4 est copié dans public/previews/ par `npm run sync`.
+  // Le fragment #t affiche l'image d'affiche tant que la vidéo ne joue pas.
+  const videoUrl = `/previews/${definition.slug}.mp4`;
+  const posterTime = definition.posterFrame / definition.fps;
   const video = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -28,7 +28,7 @@ export const RenderedPreview = ({
 
   useEffect(() => {
     setFailed(false);
-  }, [playing, assets?.videoUrl]);
+  }, [playing, videoUrl]);
 
   useEffect(() => {
     const element = video.current;
@@ -43,33 +43,23 @@ export const RenderedPreview = ({
       canceled = true;
       element.pause();
     };
-  }, [shouldPlay, assets?.videoUrl]);
-
-  if (!assets) {
-    return (
-      <div className="w-full p-4 text-center text-base text-muted sm:text-sm">
-        Run render-previews
-      </div>
-    );
-  }
+  }, [shouldPlay, videoUrl]);
 
   return (
     <div className="pointer-events-none relative w-full" aria-hidden>
-      <img
-        alt=""
-        src={assets.posterUrl}
+      <video
+        src={`${videoUrl}#t=${posterTime}`}
+        muted
+        playsInline
+        preload="metadata"
         width={definition.width}
         height={definition.height}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
         className="w-full"
       />
       {shouldPlay ? (
         <video
           ref={video}
-          src={assets.videoUrl}
-          poster={assets.posterUrl}
+          src={videoUrl}
           muted
           loop
           playsInline

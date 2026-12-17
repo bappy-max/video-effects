@@ -1,3 +1,7 @@
 .react-router/
 build/
 node_modules/
+elements/registry.ts
+remotion/components.ts
+remotion/Root.tsx
+elements/**/*.md

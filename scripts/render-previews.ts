@@ -1,10 +1,10 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+// Rend l'aperçu elements/<slug>/preview.mp4 de chaque effet (ou d'un seul).
+// Usage : npm run render-previews -- [--element=<slug>] [--browser-executable=<chemin>]
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { bundle } from "@remotion/bundler";
-import { getCompositions, renderMedia, renderStill } from "@remotion/renderer";
-import { elements } from "../elements/registry.ts";
+import { getCompositions, renderMedia } from "@remotion/renderer";
+import { synchroniser } from "./sync-registry.ts";
 
 const { values } = parseArgs({
   options: {
@@ -16,83 +16,44 @@ const { values } = parseArgs({
 
 if (values.help) {
   console.log(
-    "Usage: npm run render-previews -- [--element=<slug>] [--browser-executable=<path>]",
+    "Usage : npm run render-previews -- [--element=<slug>] [--browser-executable=<chemin>]",
   );
   process.exit(0);
 }
 
-const selected =
+const fiches = synchroniser();
+const selection =
   values.element === undefined
-    ? elements
-    : elements.filter(({ slug }) => slug === values.element);
+    ? fiches
+    : fiches.filter(({ slug }) => slug === values.element);
 
-if (selected.length === 0)
-  throw new Error(`Unknown Element: ${values.element}`);
-
-for (const { slug } of selected) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    throw new Error(`Invalid Element slug: ${slug}`);
-  }
-}
-
-const manifestPath = path.resolve("elements/previews.json");
-
-const previews: Record<string, { posterUrl: string; videoUrl: string }> =
-  JSON.parse(await readFile(manifestPath, "utf8"));
+if (selection.length === 0)
+  throw new Error(`Effet inconnu : ${values.element}`);
 
 const browserExecutable = values["browser-executable"] ?? null;
-
 const serveUrl = await bundle({
-  entryPoint: path.resolve("remotion/previews.tsx"),
+  entryPoint: path.resolve("remotion/index.ts"),
 });
+const compositions = await getCompositions({ serveUrl, browserExecutable });
 
-const compositions = await getCompositions({
-  serveUrl,
-  inputProps: {},
-  browserExecutable,
-});
-
-const version = randomUUID();
-
-for (const definition of selected) {
-  const composition = compositions.find(({ id }) => id === definition.slug);
-
+for (const fiche of selection) {
+  const composition = compositions.find(({ id }) => id === fiche.slug);
   if (!composition)
-    throw new Error(`Missing preview composition: ${definition.slug}`);
-  const transparent = definition.previewBackground === "transparent";
-  const directory = `/previews/${definition.slug}/${version}`;
-  const posterUrl = `${directory}/preview.png`;
-  const videoUrl = `${directory}/preview.${transparent ? "webm" : "mp4"}`;
-  await mkdir(path.join("public", directory), { recursive: true });
-  console.log(`Rendering ${definition.displayName}`);
-  await renderStill({
-    serveUrl,
-    composition,
-    browserExecutable,
-    frame: definition.posterFrame,
-    imageFormat: "png",
-    output: path.join("public", posterUrl),
-  });
+    throw new Error(`Composition d'aperçu manquante : ${fiche.slug}`);
+
+  const sortie = path.join("elements", fiche.slug, "preview.mp4");
+  console.log(`Rendu de « ${fiche.nom} » → ${sortie}`);
   await renderMedia({
     serveUrl,
     composition,
     browserExecutable,
-    codec: transparent ? "vp9" : "h264",
-    pixelFormat: transparent ? "yuva420p" : "yuv420p",
-    imageFormat: "png",
-    crf: transparent ? 30 : 23,
+    codec: "h264",
+    crf: 28,
     muted: true,
-    outputLocation: path.join("public", videoUrl),
+    // Aperçu léger : moitié de la taille de la composition (540x960 en vertical).
+    scale: 0.5,
+    outputLocation: sortie,
   });
-  previews[definition.slug] = { posterUrl, videoUrl };
 }
 
-const temporaryManifest = `${manifestPath}.${version}.tmp`;
-
-await writeFile(temporaryManifest, `${JSON.stringify(previews, null, 2)}\n`);
-
-await rename(temporaryManifest, manifestPath);
-
-console.log(
-  "Previews rendered. Review them on the website before running upload-previews.",
-);
+console.log("Aperçus rendus. Regarde-les avant de committer.");
