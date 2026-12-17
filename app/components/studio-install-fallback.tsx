@@ -7,6 +7,7 @@ import {
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import type { CatalogEntry } from "../../lib/element-payload";
+import { absoluteUrl } from "../../lib/base";
 
 export type StudioFailure = {
   code: AddElementLibraryToStudioErrorCode | InstallInStudioErrorCode | null;
@@ -33,7 +34,7 @@ export const StudioInstallFallback = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [copyStatus, setCopyStatus] = useState("");
-  const libraryUrl = new URL("/", window.location.origin).href;
+  const libraryUrl = absoluteUrl("/");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -282,11 +283,7 @@ export const StudioInstallFallback = ({
               <code>Config.addElementLibrary()</code>
             </a>
             . To include caption styles, also set <code>captionStylesUrl</code>{" "}
-            to{" "}
-            <code className="break-all">
-              {new URL("/captions", window.location.origin).href}
-            </code>
-            .
+            to <code className="break-all">{absoluteUrl("captions")}</code>.
           </p>
         </div>
       )}

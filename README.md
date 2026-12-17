@@ -30,6 +30,19 @@ npm run build             # site statique dans build/client
 npm run preview           # sert le site construit en local
 ```
 
+## Déploiement
+
+Le site est publié sur GitHub Pages par `.github/workflows/deploy.yml` à chaque push sur `main`
+(réglage unique : Settings → Pages → Source : « GitHub Actions »). Pour tester en local le site tel
+qu'il sera servi dans le sous-dossier `/video-effects/` :
+
+```sh
+BASE_PATH=/video-effects/ SITE_URL=http://localhost:3000/video-effects npm run build
+```
+
+Pour voir la bibliothèque dans le Studio d'un projet vidéo :
+`npx remotion elements add-library <adresse-du-site>`.
+
 ## Licence
 
 Les [conditions de licence de Remotion](https://www.remotion.dev/license) s'appliquent à l'usage de

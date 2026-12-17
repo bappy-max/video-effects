@@ -2,6 +2,7 @@ import { isInsideStudio } from "@remotion/studio-protocol";
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import { StudioActions } from "../components/studio-actions";
+import { withBase } from "../../lib/base";
 
 export default function LibraryLayout() {
   const location = useLocation();
@@ -39,7 +40,11 @@ export default function LibraryLayout() {
                 aria-label="Accueil"
                 to={{ pathname: "/", search }}
               >
-                <img src="/favicon.svg" alt="" className="size-6 shrink-0" />
+                <img
+                  src={withBase("favicon.svg")}
+                  alt=""
+                  className="size-6 shrink-0"
+                />
                 Video Effects
               </Link>
             </div>

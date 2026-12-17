@@ -12,6 +12,7 @@ import {
   StudioInstallFallback,
   type StudioFailure,
 } from "./studio-install-fallback";
+import { absoluteUrl } from "../../lib/base";
 
 type Status =
   | { type: "idle" | "pending" | "success"; message: string }
@@ -45,9 +46,9 @@ export const StudioActions = (
       const result = entry
         ? await installInStudio({ payload: entry.payload })
         : await addElementLibraryToStudio({
-            url: new URL("/", window.location.origin).href,
+            url: absoluteUrl("/"),
             displayName: "Video Effects",
-            captionStylesUrl: new URL("/captions", window.location.origin).href,
+            captionStylesUrl: absoluteUrl("captions"),
           });
 
       if (result.success) {

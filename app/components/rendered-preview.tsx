@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ElementDefinition } from "../../elements/registry";
+import { withBase } from "../../lib/base";
 
 export const RenderedPreview = ({
   definition,
@@ -10,7 +11,7 @@ export const RenderedPreview = ({
 }) => {
   // preview.mp4 est copié dans public/previews/ par `npm run sync`.
   // Le fragment #t affiche l'image d'affiche tant que la vidéo ne joue pas.
-  const videoUrl = `/previews/${definition.slug}.mp4`;
+  const videoUrl = withBase(`previews/${definition.slug}.mp4`);
   const posterTime = definition.posterFrame / definition.fps;
   const video = useRef<HTMLVideoElement>(null);
   const [reducedMotion, setReducedMotion] = useState(true);

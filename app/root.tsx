@@ -10,13 +10,14 @@ import {
   useRouteError,
 } from "react-router";
 import "./app.css";
+import { withBase } from "../lib/base";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className="antialiased">
       <head>
         <meta charSet="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />

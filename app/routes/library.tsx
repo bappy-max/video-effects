@@ -2,13 +2,14 @@ import { useNavigate, useOutletContext, type MetaFunction } from "react-router";
 import { CategoryNavigation } from "../components/category-navigation";
 import { catalog, type CatalogEntry } from "../../lib/element-payload";
 import { ElementCard } from "../components/element-card";
+import { withBase } from "../../lib/base";
 
 export const meta: MetaFunction = () => [
   {
     tagName: "link",
     rel: "alternate",
     type: "text/plain",
-    href: "/llms.txt",
+    href: withBase("llms.txt"),
     title: "Liste des effets pour les IA",
   },
   { title: "Video Effects — bibliothèque d'effets Remotion" },

@@ -1,5 +1,6 @@
 import { CATEGORIE_SOUS_TITRES, type CatalogEntry } from "./element-payload";
 import { getFicheBody } from "./fiche";
+import { withBase } from "./base";
 
 const codeBlock = (language: string, content: string) => {
   const fence = "`".repeat(
@@ -20,12 +21,14 @@ export const getElementPageUrl = ({
   slug: string;
   requestUrl: string;
 }) => {
-  const origin =
-    process.env.SITE_URL ||
-    (import.meta.env.PROD && new URL(requestUrl).hostname === "localhost"
-      ? null
-      : requestUrl);
-  return origin === null ? null : new URL(`/elements/${slug}`, origin).href;
+  // SITE_URL contient le sous-dossier éventuel : https://moi.github.io/video-effects
+  if (process.env.SITE_URL) {
+    return `${process.env.SITE_URL.replace(/\/$/, "")}/elements/${slug}`;
+  }
+  if (import.meta.env.PROD && new URL(requestUrl).hostname === "localhost") {
+    return null;
+  }
+  return new URL(withBase(`elements/${slug}`), requestUrl).href;
 };
 
 export const getElementMarkdown = ({
@@ -56,7 +59,7 @@ export const getElementMarkdown = ({
 
   return [
     `Page de l'effet : ${pageUrl ?? `/elements/${definition.slug}`}`,
-    "[Tous les effets](/llms.txt)",
+    "[Tous les effets](../llms.txt)",
     getFicheBody(definition.slug),
     "## Fiche technique",
     [

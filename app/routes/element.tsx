@@ -14,6 +14,7 @@ import { catalog, CATEGORIE_SOUS_TITRES } from "../../lib/element-payload";
 import { getFicheBody, markdownToHtml } from "../../lib/fiche";
 import { ElementPreview } from "../components/element-preview";
 import { StudioActions } from "../components/studio-actions";
+import { absoluteUrl, withBase } from "../../lib/base";
 
 export const meta: MetaFunction = ({ params }) => {
   const entry = catalog.find(
@@ -35,7 +36,7 @@ export const meta: MetaFunction = ({ params }) => {
             tagName: "link" as const,
             rel: "alternate",
             type: "text/markdown",
-            href: `/elements/${entry.definition.slug}.md`,
+            href: withBase(`elements/${entry.definition.slug}.md`),
             title: `${entry.definition.displayName} en Markdown`,
           },
         ]
@@ -49,8 +50,8 @@ export default function ElementPage() {
   const [copyStatus, setCopyStatus] = useState("");
   const [commandStatus, setCommandStatus] = useState("");
   // L'adresse du site n'est connue que dans le navigateur.
-  const [origin, setOrigin] = useState("<adresse-du-site>");
-  useEffect(() => setOrigin(window.location.origin), []);
+  const [pageUrl, setPageUrl] = useState<string | null>(null);
+  useEffect(() => setPageUrl(absoluteUrl(`elements/${slug}`)), [slug]);
   const entry = catalog.find(({ definition }) => definition.slug === slug);
 
   if (!entry) {
@@ -75,7 +76,7 @@ export default function ElementPage() {
   }
 
   const { definition, sourceCode } = entry;
-  const installCommand = `npx remotion elements use ${origin}/elements/${definition.slug} --composition <id-de-ta-composition> --yes`;
+  const installCommand = `npx remotion elements use ${pageUrl ?? `<adresse-du-site>/elements/${definition.slug}`} --composition <id-de-ta-composition> --yes`;
   const ficheHtml = markdownToHtml(
     getFicheBody(definition.slug).replace(/^# .*\n/, ""),
   );

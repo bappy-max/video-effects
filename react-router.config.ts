@@ -5,6 +5,7 @@ const ssr = false;
 
 export default {
   ssr,
+  basename: process.env.BASE_PATH ?? "/",
   prerender: ssr
     ? false
     : ({ getStaticPaths }) => [
