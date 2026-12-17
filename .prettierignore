@@ -7,3 +7,5 @@ remotion/Root.tsx
 elements/**/*.md
 index.md
 llms.txt
+CLAUDE.md
+AGENTS.md

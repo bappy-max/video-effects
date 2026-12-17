@@ -280,6 +280,16 @@ ${definitions
 
   ecrireCatalogue(fiches);
 
+  if (
+    existsSync("CLAUDE.md") &&
+    existsSync("AGENTS.md") &&
+    readFileSync("CLAUDE.md", "utf8") !== readFileSync("AGENTS.md", "utf8")
+  ) {
+    console.warn(
+      "Attention : CLAUDE.md et AGENTS.md sont différents. Recopier le plus récent dans l'autre.",
+    );
+  }
+
   console.log(
     `${fiches.length} effet(s) synchronisé(s) : ${fiches.map((f) => f.slug).join(", ")}`,
   );

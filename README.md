@@ -1,43 +1,33 @@
-# Remotion Element Library
+# Video Effects
 
-Use this React Router and Tailwind CSS starter to build your own [Element Library](https://www.remotion.dev/docs/elements/libraries).
+Ma bibliothèque d'effets vidéo pour [Remotion](https://www.remotion.dev) : des composants prêts à copier
+dans un projet vidéo, avec un aperçu, une fiche en français et un site de recherche par nom et par tags.
 
-## What is included
+Construite à partir du [template officiel Element Library](https://github.com/remotion-dev/template-element-library).
 
-- A static website with a gallery, a page for each Element, and a caption-style picker.
-- An authoring Studio for building and previewing Elements.
-- Four example Elements to copy from.
-- Lint rules that keep Elements self-contained and editable in Studio.
-- Scripts that render preview videos and upload them to S3-compatible storage.
-- A Markdown version of each page, so agents can browse and install Elements.
+## Ajouter un effet
 
-## Commands
+Demander à l'IA (Claude Code ou Codex) : « Ajoute un effet … ». Elle suit la recette de `CLAUDE.md`
+(identique à `AGENTS.md`) : dossier, composant, aperçu, fiche, build, puis elle montre le résultat.
 
-The commands use npm. pnpm, Yarn, and Bun also work.
+## Utiliser un effet dans un autre projet
+
+Voir la partie 2 de `CLAUDE.md` : lire `index.md` (ou `llms.txt` sur le site), choisir l'effet, puis
+l'installer avec `npx remotion elements use <page-de-l-effet> --composition <id> --yes` ou copier son code.
+
+## Commandes
 
 ```sh
 npm install
-npm run dev              # Website
-npm run remotion:studio  # Authoring Studio
-npm run lint
-npm run render-previews
-npm run upload-previews
-npm run build
-npm run preview          # Serve the build locally
-npx remotion render      # Export a composition
-npx remotion upgrade     # Upgrade Remotion
+npm run remotion:studio   # Studio, un aperçu par effet
+npm run sync              # régénère index.md, llms.txt et les aperçus du Studio
+npm run render-previews   # rend les preview.mp4 (-- --element=<slug> pour un seul)
+npm run lint              # vérifications
+npm run build             # site statique dans build/client
+npm run preview           # sert le site construit en local
 ```
 
-## Deploy
+## Licence
 
-Publish `build/client` to a static host. Remotion Studio embeds Element Libraries in an iframe, so serve the website with HTTPS and allow other sites to embed it.
-
-## Learn more
-
-- [Element best practices](https://www.remotion.dev/docs/elements/creating)
-- [Interactivity](https://www.remotion.dev/docs/studio/interactivity)
-- [Library integration guide](https://www.remotion.dev/docs/elements/libraries)
-
-## License
-
-The [license terms](https://www.remotion.dev/license) for Remotion apply. Choose a license for the Elements you publish.
+Les [conditions de licence de Remotion](https://www.remotion.dev/license) s'appliquent à l'usage de
+Remotion. La licence des effets de cette bibliothèque est à choisir.
