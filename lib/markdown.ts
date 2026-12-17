@@ -1,4 +1,5 @@
-import { catalog, type CatalogEntry } from "./element-payload";
+import { CATEGORIE_SOUS_TITRES, type CatalogEntry } from "./element-payload";
+import { getFicheBody } from "./fiche";
 
 const codeBlock = (language: string, content: string) => {
   const fence = "`".repeat(
@@ -10,34 +11,8 @@ const codeBlock = (language: string, content: string) => {
   return `${fence}${language}\n${content}\n${fence}`;
 };
 
-export const getCatalogMarkdown = (category: string | null) => {
-  const entries = catalog.filter(
-    ({ definition }) => category === null || definition.category === category,
-  );
-  const categories = [
-    ...new Set(entries.map(({ definition }) => definition.category)),
-  ];
-
-  return [
-    `# ${category === null ? "Studio Supply - Remotion Elements" : `${category} - Studio Supply`}`,
-    "Editable video building blocks for Remotion. Each Element document includes its install command, source code and installation metadata.",
-    "[All Elements](/index.md) | [Caption styles](/captions.md)",
-    ...categories.map((name) =>
-      [
-        `## ${name}`,
-        ...entries
-          .filter(({ definition }) => definition.category === name)
-          .map(
-            ({ definition }) =>
-              `- [${definition.displayName}](/elements/${definition.slug}.md) - ${definition.description}`,
-          ),
-      ].join("\n\n"),
-    ),
-    "",
-  ].join("\n\n");
-};
-
-// React Router prerenders every page with a request to localhost.
+// React Router prérend chaque page avec une requête vers localhost :
+// sans SITE_URL, l'adresse publique de la page est inconnue au build.
 export const getElementPageUrl = ({
   slug,
   requestUrl,
@@ -80,28 +55,33 @@ export const getElementMarkdown = ({
   ];
 
   return [
-    `# ${definition.displayName}`,
-    definition.description,
-    "[All Elements](/index.md) | [Caption styles](/captions.md)",
-    "## Details",
-    `- Category: ${definition.category}\n- Duration: ${definition.durationInFrames} frames (${definition.durationInFrames / definition.fps}s at ${definition.fps} fps)\n- Dimensions: ${definition.dimensions === null ? "Fills composition" : `${definition.dimensions.width} x ${definition.dimensions.height}`}`,
+    `Page de l'effet : ${pageUrl ?? `/elements/${definition.slug}`}`,
+    "[Tous les effets](/llms.txt)",
+    getFicheBody(definition.slug),
+    "## Fiche technique",
+    [
+      `- Catégorie : ${definition.category}`,
+      `- Tags : ${definition.tags.join(", ")}`,
+      `- Durée par défaut : ${definition.durationInFrames} images (${definition.durationInFrames / definition.fps} s à ${definition.fps} i/s)`,
+      `- Loopable : ${definition.loopable ? "oui" : "non"}`,
+      `- Dimensions : ${definition.dimensions === null ? "plein cadre (s'adapte à la composition)" : `${definition.dimensions.width} × ${definition.dimensions.height}`}`,
+    ].join("\n"),
     "## Installation",
-    "Install this Element into a composition of your Remotion project:",
+    "Installer l'effet dans une composition d'un projet Remotion :",
     codeBlock(
       "sh",
       `npx remotion elements use ${pageUrl ?? "<url>"} --composition <composition-id> --yes`,
     ),
-    `${pageUrl === null ? `Replace \`<url>\` with the absolute URL of the page at \`/elements/${definition.slug}\`, which is the URL of this document without \`.md\`. ` : ""}Replace \`<composition-id>\` with the ID of the composition to add the Element to. The command installs the dependencies, downloads the assets, writes the source file and adds the Element to the composition. See [\`npx remotion elements use\`](https://www.remotion.dev/docs/cli/elements/use.md).`,
-    "## Manual installation",
-    `To install the Element manually instead, save the source below as \`${definition.slug}.element.tsx\` in your Remotion project and import its exported component.`,
+    `${pageUrl === null ? `Remplacer \`<url>\` par l'adresse complète de la page \`/elements/${definition.slug}\` (l'adresse de ce document sans \`.md\`). ` : ""}Remplacer \`<composition-id>\` par l'identifiant de la composition. La commande installe les dépendances, copie le code dans le projet et ajoute l'effet à la composition. Voir [\`npx remotion elements use\`](https://www.remotion.dev/docs/cli/elements/use.md).`,
+    "## Installation manuelle",
+    `Enregistrer le code ci-dessous sous \`${definition.slug}.element.tsx\` dans le projet Remotion et importer le composant exporté.`,
     installationCommands.length === 0
-      ? "No additional package dependencies are required beyond React and Remotion."
+      ? "Aucune dépendance en plus de React et Remotion."
       : codeBlock("sh", installationCommands.join("\n")),
     definition.installationMode === "wrapped"
-      ? "Wrap the component in a Remotion Sequence and use the duration and dimensions below."
-      : "The component owns its Sequence. Pass timing props to the component rather than adding an outer Sequence.",
-    "Use the installation metadata below for default props, dependencies, and assets. Asset references in initialProps must be resolved to local staticFile() calls after saving the declared assets to your public directory. See the [Element Library integration guide](https://www.remotion.dev/docs/elements/libraries.md) for asset handling and Studio installation.",
-    "## Installation metadata",
+      ? "Placer le composant dans une `<Sequence>` Remotion, avec la durée et les dimensions ci-dessus."
+      : "Le composant gère sa propre séquence : lui passer directement `from` et `durationInFrames`, sans `<Sequence>` autour.",
+    "## Métadonnées d'installation",
     codeBlock(
       "json",
       JSON.stringify(
@@ -112,7 +92,7 @@ export const getElementMarkdown = ({
           durationInFrames: payload.durationInFrames,
           dimensions: payload.element.dimensions,
           installationMode: definition.installationMode,
-          isCaptionStyle: definition.category === "Captions",
+          isCaptionStyle: definition.category === CATEGORIE_SOUS_TITRES,
           initialProps: payload.element.initialProps,
           dependencies: payload.element.dependencies,
           assets: payload.element.assets,
@@ -121,7 +101,7 @@ export const getElementMarkdown = ({
         2,
       ),
     ),
-    "## Source",
+    "## Code source",
     codeBlock("tsx", sourceCode),
     "",
   ].join("\n\n");

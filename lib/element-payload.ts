@@ -1,6 +1,9 @@
 import { createElementPayload } from "@remotion/studio-protocol";
 import { elements } from "../elements/registry";
 
+// Les effets de cette catégorie sont installés comme styles de sous-titres.
+export const CATEGORIE_SOUS_TITRES = "Sous-titres";
+
 const sources = import.meta.glob<string>("../elements/*/*.tsx", {
   query: "?raw",
   import: "default",
@@ -12,7 +15,7 @@ export const catalog = elements.map((definition) => {
     sources[`../elements/${definition.slug}/${definition.slug}.tsx`];
 
   if (!sourceCode) {
-    throw new Error(`Missing source for Element: ${definition.slug}`);
+    throw new Error(`Source manquante pour l'effet : ${definition.slug}`);
   }
 
   const payload = createElementPayload({
@@ -22,7 +25,7 @@ export const catalog = elements.map((definition) => {
     dimensions: definition.dimensions,
     durationInFrames: definition.durationInFrames,
     installationMode: definition.installationMode,
-    isCaptionStyle: definition.category === "Captions",
+    isCaptionStyle: definition.category === CATEGORIE_SOUS_TITRES,
     dependencies: definition.dependencies,
     assets: definition.assets,
     initialProps:

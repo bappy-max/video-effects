@@ -39,14 +39,14 @@ export const StudioActions = (
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const sendToStudio = async () => {
-    setStatus({ type: "pending", message: "Finding Remotion Studio…" });
+    setStatus({ type: "pending", message: "Recherche de Remotion Studio…" });
 
     try {
       const result = entry
         ? await installInStudio({ payload: entry.payload })
         : await addElementLibraryToStudio({
             url: new URL("/", window.location.origin).href,
-            displayName: "Studio Supply",
+            displayName: "Video Effects",
             captionStylesUrl: new URL("/captions", window.location.origin).href,
           });
 
@@ -55,8 +55,8 @@ export const StudioActions = (
           type: "success",
           message:
             variant === "caption"
-              ? "Caption style sent to Studio."
-              : "Request sent. Confirm in Remotion Studio to finish.",
+              ? "Style de sous-titres envoyé au Studio."
+              : "Demande envoyée. Confirme dans Remotion Studio pour terminer.",
         });
         setFallback({ isOpen: false, failureCount: 0 });
 
@@ -69,7 +69,7 @@ export const StudioActions = (
         type: "error",
         code: null,
         message:
-          "Could not connect to Remotion Studio. Check that Studio is running, then try again.",
+          "Connexion à Remotion Studio impossible. Vérifie que le Studio est lancé, puis réessaie.",
       });
     }
 
@@ -146,13 +146,13 @@ export const StudioActions = (
             >
               {variant === "card"
                 ? status.type === "success"
-                  ? "Sent"
-                  : "Use"
-                : "Add library to Studio"}
+                  ? "Envoyé"
+                  : "Utiliser"
+                : "Ajouter au Studio"}
             </span>
             {status.type === "pending" && (
               <span className="absolute inset-0">
-                {variant === "card" ? "…" : "Connecting…"}
+                {variant === "card" ? "…" : "Connexion…"}
               </span>
             )}
           </span>
@@ -175,7 +175,7 @@ export const StudioActions = (
             {status.type !== "pending" && variant === "default" && (
               <button
                 type="button"
-                aria-label="Dismiss notification"
+                aria-label="Fermer la notification"
                 className="relative flex size-7.5 shrink-0 items-center justify-center rounded-md hover:bg-neutral-100"
                 onClick={() => setStatus({ type: "idle", message: "" })}
               >

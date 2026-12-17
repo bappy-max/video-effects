@@ -1,6 +1,7 @@
 // Lit la fiche effect.md de chaque effet et génère :
 // - elements/registry.ts : la liste des effets (métadonnées)
 // - remotion/components.ts et remotion/Root.tsx : les composants et compositions d'aperçu du Studio
+// - index.md et llms.txt : la liste des effets pour les IA (scripts/catalogue.ts)
 // et copie chaque preview.mp4 dans public/previews/ pour le site.
 // Usage : npm run sync
 import {
@@ -12,6 +13,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { ecrireCatalogue } from "./catalogue.ts";
 
 export type Fiche = {
   slug: string;
@@ -275,6 +277,8 @@ ${definitions
         `Aperçu manquant : elements/${fiche.slug}/preview.mp4 (npm run render-previews)`,
       );
   }
+
+  ecrireCatalogue(fiches);
 
   console.log(
     `${fiches.length} effet(s) synchronisé(s) : ${fiches.map((f) => f.slug).join(", ")}`,

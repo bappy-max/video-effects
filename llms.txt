@@ -1,0 +1,10 @@
+# Video Effects
+
+> Bibliothèque d'effets vidéo pour Remotion, avec des fiches en français. Chaque effet a une page avec un aperçu, une fiche (quand l'utiliser, réglages, exemple d'appel), son code source et sa commande d'installation.
+
+Pour installer un effet dans un projet Remotion : `npx remotion elements use <adresse-du-site>/elements/<slug> --composition <composition-id> --yes`. Le document Markdown de chaque effet, en lien ci-dessous, contient la fiche, la commande et le code source à copier.
+
+## Chiffres
+
+- [Compteur animé](/elements/compteur-anime.md): Un nombre qui défile de sa valeur de départ à sa valeur finale, avec un texte avant et après (€, %, m²…). Tags : chiffre, compteur, nombre, montant, prix, statistique. Durée : 3 s. Loopable : non.
+

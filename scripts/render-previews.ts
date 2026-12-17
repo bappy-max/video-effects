@@ -49,6 +49,8 @@ for (const fiche of selection) {
     browserExecutable,
     codec: "h264",
     crf: 28,
+    // Couleurs identiques dans le navigateur et dans le Studio.
+    colorSpace: "bt709",
     muted: true,
     // Aperçu léger : moitié de la taille de la composition (540x960 en vertical).
     scale: 0.5,

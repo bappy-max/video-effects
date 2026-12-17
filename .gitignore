@@ -7,3 +7,4 @@ out/
 !.env.example
 public/previews/
 .DS_Store
+public/llms.txt

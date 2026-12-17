@@ -13,7 +13,7 @@ import "./app.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="fr" className="antialiased">
       <head>
         <meta charSet="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -48,16 +48,18 @@ export function ErrorBoundary() {
       className="isolate mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-12"
     >
       <h1 className="text-3xl font-semibold tracking-tight text-balance">
-        {notFound ? "Page not found" : "The library couldn’t load"}
+        {notFound
+          ? "Page introuvable"
+          : "La bibliothèque n’a pas pu se charger"}
       </h1>
       <p className="mt-4 text-base text-pretty text-muted">
         {notFound
-          ? "Choose an Element from the library."
-          : "Reload the page and try again."}
+          ? "Choisis un effet dans la bibliothèque."
+          : "Recharge la page et réessaie."}
       </p>
       <p className="mt-6 text-base sm:text-sm">
         <Link className="underline underline-offset-4 hover:text-accent" to="/">
-          Back to the library
+          Retour à la bibliothèque
         </Link>
       </p>
     </main>

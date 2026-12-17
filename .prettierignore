@@ -5,3 +5,5 @@ elements/registry.ts
 remotion/components.ts
 remotion/Root.tsx
 elements/**/*.md
+index.md
+llms.txt

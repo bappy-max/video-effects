@@ -81,11 +81,11 @@ export const StudioInstallFallback = ({
     >
       <div className="flex items-start justify-between gap-4">
         <h2 id={titleId} className="min-w-0 text-xl font-semibold text-balance">
-          {entry ? "Use this Element" : "Add Studio Supply to Studio"}
+          {entry ? "Utiliser cet effet" : "Ajouter Video Effects au Studio"}
         </h2>
         <button
           type="button"
-          aria-label="Close installation help"
+          aria-label="Fermer l'aide à l'installation"
           className="relative flex size-7.5 shrink-0 items-center justify-center rounded-md hover:bg-neutral-100"
           onClick={onClose}
         >
@@ -188,14 +188,14 @@ export const StudioInstallFallback = ({
           aria-hidden
           className="pointer-fine:hidden absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-1/2"
         />
-        {isPending ? "Connecting…" : "Try again"}
+        {isPending ? "Connexion…" : "Réessayer"}
       </button>
       {entry ? (
         <>
           <p className="mt-4 text-pretty text-muted">
             {failureCount > 1
-              ? "Still not connecting? Drag the button above into your Studio instead."
-              : "You can also drag the button above into your Studio."}
+              ? "Toujours rien ? Glisse le bouton ci-dessus dans ton Studio."
+              : "Tu peux aussi glisser le bouton ci-dessus dans ton Studio."}
           </p>
           <p className="mt-4 text-pretty text-muted">
             Or copy the source code and create a new TSX file in your project.

@@ -36,7 +36,7 @@ export const ElementUseButton = ({
         onDragStart={onDragStart}
       >
         <span className={loading ? "opacity-0" : undefined}>
-          {sent ? "Sent to Studio" : "Use"}
+          {sent ? "Envoyé au Studio" : "Utiliser"}
         </span>
         {loading && (
           <span
@@ -48,8 +48,8 @@ export const ElementUseButton = ({
         )}
       </button>
       <div
-        aria-label="Drag into Studio"
-        title="Drag into Studio"
+        aria-label="Glisser dans le Studio"
+        title="Glisser dans le Studio"
         className="flex min-h-12 w-12 shrink-0 cursor-grab items-center justify-center rounded-r-md border-l border-white/20 select-none hover:bg-neutral-700 active:cursor-grabbing"
         draggable
         onDragStart={onDragStart}

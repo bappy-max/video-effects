@@ -1,5 +1,6 @@
 import { Link, useOutletContext } from "react-router";
 import { elements } from "../../elements/registry";
+import { CATEGORIE_SOUS_TITRES } from "../../lib/element-payload";
 
 export const CategoryNavigation = ({
   category,
@@ -12,12 +13,12 @@ export const CategoryNavigation = ({
   return (
     <nav
       className="flex min-w-0 gap-6 overflow-x-auto text-base sm:text-sm"
-      aria-label="Filter by category"
+      aria-label="Filtrer par catégorie"
     >
       {[null, ...categories].map((item) => {
         const params = new URLSearchParams(search);
 
-        if (item === null || item === "Captions") {
+        if (item === null || item === CATEGORIE_SOUS_TITRES) {
           params.delete("category");
         } else {
           params.set("category", item.toLowerCase());
@@ -27,14 +28,14 @@ export const CategoryNavigation = ({
           <Link
             key={item ?? "all"}
             to={{
-              pathname: item === "Captions" ? "/captions" : "/",
+              pathname: item === CATEGORIE_SOUS_TITRES ? "/captions" : "/",
               search: params.toString(),
             }}
             preventScrollReset
             className="shrink-0 border-b-2 border-transparent py-4 font-medium whitespace-nowrap text-muted hover:text-ink focus-visible:-outline-offset-4 aria-[current=page]:border-ink aria-[current=page]:text-ink"
             aria-current={category === item ? "page" : undefined}
           >
-            {item ?? "All"}
+            {item ?? "Tous"}
           </Link>
         );
       })}

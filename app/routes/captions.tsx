@@ -1,23 +1,16 @@
 import { subscribeToCaptionStyleSelection } from "@remotion/studio-protocol";
 import { useEffect, useState } from "react";
 import { useOutletContext, type MetaFunction } from "react-router";
-import { catalog } from "../../lib/element-payload";
+import { catalog, CATEGORIE_SOUS_TITRES } from "../../lib/element-payload";
 import { CategoryNavigation } from "../components/category-navigation";
 import { ElementCard } from "../components/element-card";
 import { StudioActions } from "../components/studio-actions";
 
 export const meta: MetaFunction = () => [
-  {
-    tagName: "link",
-    rel: "alternate",
-    type: "text/markdown",
-    href: "/captions.md",
-    title: "Caption catalog as Markdown",
-  },
-  { title: "Caption styles — Studio Supply" },
+  { title: "Sous-titres — Video Effects" },
   {
     name: "description",
-    content: "Editable caption styles for your Remotion videos.",
+    content: "Styles de sous-titres modifiables pour vos vidéos Remotion.",
   },
 ];
 
@@ -33,7 +26,9 @@ export default function Captions() {
       className="pt-6 pb-12 group-data-[caption-picker=true]/site:py-3"
     >
       <h1 className="sr-only">Caption styles</h1>
-      {!isCaptionPicker && <CategoryNavigation category="Captions" />}
+      {!isCaptionPicker && (
+        <CategoryNavigation category={CATEGORIE_SOUS_TITRES} />
+      )}
       <ul
         role="list"
         aria-label="Caption styles"
@@ -44,7 +39,9 @@ export default function Captions() {
         }
       >
         {catalog
-          .filter(({ definition }) => definition.category === "Captions")
+          .filter(
+            ({ definition }) => definition.category === CATEGORIE_SOUS_TITRES,
+          )
           .map((entry) =>
             isCaptionPicker ? (
               <li key={entry.definition.slug} className="min-w-0">
