@@ -142,7 +142,12 @@ export const lireFiche = (slug: string): Fiche => {
     mode,
     fondApercu: champs.fond_apercu ?? "#f4efe6",
     imageAffiche: champs.image_affiche
-      ? Math.min(Number(champs.image_affiche), duree - 1)
+      ? Math.min(
+          champs.image_affiche === "0"
+            ? 0
+            : entier(champs.image_affiche, "image_affiche", slug),
+          duree - 1,
+        )
       : Math.floor(duree / 2),
     formatApercu: taille(champs.format_apercu ?? "1080x1920", slug),
     propsInitiales: champs.props_initiales

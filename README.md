@@ -10,6 +10,9 @@ Construite à partir du [template officiel Element Library](https://github.com/r
 Demander à l'IA (Claude Code ou Codex) : « Ajoute un effet … ». Elle suit la recette de `CLAUDE.md`
 (identique à `AGENTS.md`) : dossier, composant, aperçu, fiche, build, puis elle montre le résultat.
 
+On peut aussi lui envoyer une vidéo contenant un effet qu'on aime : elle le reconstruit (partie 3 de
+`CLAUDE.md`). Il faut alors `ffmpeg` sur la machine (`brew install ffmpeg`).
+
 ## Utiliser un effet dans un autre projet
 
 Voir la partie 2 de `CLAUDE.md` : lire `index.md` (ou `llms.txt` sur le site), choisir l'effet, puis

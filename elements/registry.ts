@@ -58,5 +58,37 @@ export const elements: readonly ElementDefinition[] = [
     "installationProps": null,
     "dependencies": [],
     "assets": []
+  },
+  {
+    "slug": "titre-machine-a-ecrire",
+    "displayName": "Titre machine à écrire",
+    "category": "Textes",
+    "tags": [
+      "titre",
+      "texte",
+      "machine à écrire",
+      "dactylo",
+      "frappe",
+      "lettre par lettre",
+      "curseur",
+      "typewriter"
+    ],
+    "description": "Un titre qui s'écrit lettre par lettre, façon machine à écrire, avec un curseur qui clignote à la fin.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 70,
+    "previewBackground": "#f4efe6",
+    "dimensions": {
+      "width": 960,
+      "height": 300
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "assets": []
   }
 ];

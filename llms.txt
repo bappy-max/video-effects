@@ -8,3 +8,7 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use <ad
 
 - [Compteur animé](/elements/compteur-anime.md): Un nombre qui défile de sa valeur de départ à sa valeur finale, avec un texte avant et après (€, %, m²…). Tags : chiffre, compteur, nombre, montant, prix, statistique. Durée : 3 s. Loopable : non.
 
+## Textes
+
+- [Titre machine à écrire](/elements/titre-machine-a-ecrire.md): Un titre qui s'écrit lettre par lettre, façon machine à écrire, avec un curseur qui clignote à la fin. Tags : titre, texte, machine à écrire, dactylo, frappe, lettre par lettre, curseur, typewriter. Durée : 3 s. Loopable : non.
+

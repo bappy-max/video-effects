@@ -14,6 +14,15 @@ export const RemotionRoot = () => {
         durationInFrames={90}
         defaultProps={{ slug: "compteur-anime" }}
       />
+      <Composition
+        id="titre-machine-a-ecrire"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "titre-machine-a-ecrire" }}
+      />
     </>
   );
 };
