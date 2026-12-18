@@ -31,10 +31,27 @@ if (selection.length === 0)
   throw new Error(`Effet inconnu : ${values.element}`);
 
 const browserExecutable = values["browser-executable"] ?? null;
+
+// Remotion fait passer Chrome en direct, sans proxy. Derrière un proxy (session cloud),
+// les polices Google ne se chargeraient pas : on lui redonne le proxy de la machine.
+const proxy = process.env.HTTPS_PROXY ?? process.env.https_proxy;
+const chromiumOptions = proxy
+  ? {
+      flags: {
+        "no-proxy-server": false,
+        "proxy-server": proxy,
+        "proxy-bypass-list": "localhost;127.0.0.1;[::1]",
+      },
+    }
+  : {};
 const serveUrl = await bundle({
   entryPoint: path.resolve("remotion/index.ts"),
 });
-const compositions = await getCompositions({ serveUrl, browserExecutable });
+const compositions = await getCompositions({
+  serveUrl,
+  browserExecutable,
+  chromiumOptions,
+});
 
 for (const fiche of selection) {
   const composition = compositions.find(({ id }) => id === fiche.slug);
@@ -47,6 +64,7 @@ for (const fiche of selection) {
     serveUrl,
     composition,
     browserExecutable,
+    chromiumOptions,
     codec: "h264",
     crf: 28,
     // Couleurs identiques dans le navigateur et dans le Studio.

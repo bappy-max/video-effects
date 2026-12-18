@@ -26,12 +26,13 @@ const enLigne = (texte: string) =>
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
+// Coupe une ligne de tableau sur les « | », sauf ceux écrits « \| » (un vrai « | » dans la cellule).
 const cellules = (ligne: string) =>
   ligne
     .trim()
-    .replace(/^\||\|$/g, "")
-    .split("|")
-    .map((cellule) => cellule.trim());
+    .replace(/^\||(?<!\\)\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((cellule) => cellule.trim().replaceAll("\\|", "|"));
 
 export const markdownToHtml = (markdown: string) => {
   const lignes = markdown.split("\n");

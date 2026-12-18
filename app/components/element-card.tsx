@@ -57,8 +57,10 @@ export const ElementCard = ({
           </h2>
           <p className="text-base text-muted tabular-nums sm:text-sm">
             {definition.category} ·{" "}
-            {definition.durationInFrames / definition.fps} s
-            {definition.loopable ? " · en boucle" : ""}
+            {(definition.durationInFrames / definition.fps).toLocaleString(
+              "fr-FR",
+            )}{" "}
+            s{definition.loopable ? " · en boucle" : ""}
           </p>
         </div>
       </Link>

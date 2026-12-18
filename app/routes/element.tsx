@@ -147,8 +147,10 @@ export default function ElementPage() {
             <div>
               <dt>Durée</dt>
               <dd className="tabular-nums">
-                {definition.durationInFrames / definition.fps}s ·{" "}
-                {definition.fps} fps
+                {(definition.durationInFrames / definition.fps).toLocaleString(
+                  "fr-FR",
+                )}{" "}
+                s · {definition.fps} fps
               </dd>
             </div>
             <div>

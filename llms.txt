@@ -4,11 +4,26 @@
 
 Pour installer un effet dans un projet Remotion : `npx remotion elements use https://bappy-max.github.io/video-effects/elements/<slug> --composition <composition-id> --yes`. Le document Markdown de chaque effet, en lien ci-dessous, contient la fiche, la commande et le code source à copier.
 
+## Annotations
+
+- [Entourage au feutre](https://bappy-max.github.io/video-effects/elements/entourage-au-feutre.md): Un cercle tracé à main levée, en deux tours de feutre, qui se dessine autour d'un mot, d'une date ou d'un détail. Tags : cercle, entourer, feutre, stylo, dessin, main levée, surligner, annotation, date. Durée : 1,5 s. Loopable : non.
+- [Traits d'accent](https://bappy-max.github.io/video-effects/elements/traits-accent.md): Quatre petits traits en éventail, dessinés à la main, qui font « claquer » le mot ou le chiffre placé à côté. Tags : accent, traits, éclat, emphase, chiffre, surprise, dessin, bande dessinée. Durée : 1 s. Loopable : oui.
+
 ## Chiffres
 
 - [Compteur animé](https://bappy-max.github.io/video-effects/elements/compteur-anime.md): Un nombre qui défile de sa valeur de départ à sa valeur finale, avec un texte avant et après (€, %, m²…). Tags : chiffre, compteur, nombre, montant, prix, statistique. Durée : 3 s. Loopable : non.
 
+## Fonds
+
+- [Fond à motif](https://bappy-max.github.io/video-effects/elements/fond-motif.md): Un fond plein cadre à rayures verticales ou à pois en quinconce, immobile ou qui défile doucement. Tags : fond, rayures, pois, motif, arrière-plan, papier, pastel, boucle. Durée : 2 s. Loopable : oui.
+
 ## Textes
 
+- [Mot fort et annotation manuscrite](https://bappy-max.github.io/video-effects/elements/mot-fort-annotation.md): Un mot ou un chiffre très gras qui apparaît d'un coup, puis un petit mot manuscrit qui s'accroche en biais en dessous. Tags : titre, mot, chiffre, manuscrit, annotation, calligraphie, emphase, reel, tiktok. Durée : 1,5 s. Loopable : non.
+- [Texte qui s'empile mot à mot](https://bappy-max.github.io/video-effects/elements/texte-empile-mot-a-mot.md): Une phrase qui se construit mot après mot sur plusieurs lignes, en mêlant lettres grasses et mots manuscrits. Tags : texte, mot à mot, phrase, empilement, manuscrit, citation, accroche, reel, tiktok. Durée : 2 s. Loopable : non.
 - [Titre machine à écrire](https://bappy-max.github.io/video-effects/elements/titre-machine-a-ecrire.md): Un titre qui s'écrit lettre par lettre, façon machine à écrire, avec un curseur qui clignote à la fin. Tags : titre, texte, machine à écrire, dactylo, frappe, lettre par lettre, curseur, typewriter. Durée : 3 s. Loopable : non.
+
+## Transitions
+
+- [Transition papier déchiré](https://bappy-max.github.io/video-effects/elements/transition-papier-dechire.md): Une feuille de couleur qui se fissure puis se déchire en trois morceaux qui s'envolent, révélant l'image en dessous. Tags : transition, papier, déchirure, déchiré, révélation, collage, image par image. Durée : 1 s. Loopable : non.
 

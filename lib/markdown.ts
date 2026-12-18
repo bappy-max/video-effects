@@ -65,7 +65,7 @@ export const getElementMarkdown = ({
     [
       `- Catégorie : ${definition.category}`,
       `- Tags : ${definition.tags.join(", ")}`,
-      `- Durée par défaut : ${definition.durationInFrames} images (${definition.durationInFrames / definition.fps} s à ${definition.fps} i/s)`,
+      `- Durée par défaut : ${definition.durationInFrames} images (${(definition.durationInFrames / definition.fps).toLocaleString("fr-FR")} s à ${definition.fps} i/s)`,
       `- Loopable : ${definition.loopable ? "oui" : "non"}`,
       `- Dimensions : ${definition.dimensions === null ? "plein cadre (s'adapte à la composition)" : `${definition.dimensions.width} × ${definition.dimensions.height}`}`,
     ].join("\n"),
