@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 45
 dependances: @remotion/media
 medias: videoUrl=exemple-personne.mp4, sujetUrl=exemple-personne-detouree.png
+sons: son-photo
 ---
 
 # Arrêt sur image et contour à la craie

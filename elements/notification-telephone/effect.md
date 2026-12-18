@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #4c010e
 image_affiche: 35
 dependances: @remotion/google-fonts
+sons: son-notif, son-vibreur
 ---
 
 # Notification de téléphone

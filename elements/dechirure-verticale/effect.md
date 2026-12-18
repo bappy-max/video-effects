@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 28
 dependances: @remotion/media
 medias: videoAUrl=exemple-video-3.mp4, videoBUrl=exemple-personne.mp4
+sons: son-enveloppe, son-whoosh-doux
 ---
 
 # Déchirure verticale qui s'ouvre

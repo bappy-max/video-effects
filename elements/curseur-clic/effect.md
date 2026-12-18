@@ -12,6 +12,7 @@ hauteur: 180
 mode: component-owned-sequence
 fond_apercu: #7d8a96
 image_affiche: 18
+sons: son-clic-souris
 ---
 
 # Curseur qui clique

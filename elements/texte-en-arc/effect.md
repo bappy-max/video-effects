@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #5a5550
 image_affiche: 22
 dependances: @remotion/google-fonts
+sons: son-whoosh-doux
 ---
 
 # Texte en arc qui défile

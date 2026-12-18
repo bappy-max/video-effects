@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 45
 dependances: @remotion/media
 medias: videoUrl=exemple-personne.mp4, calqueUrl=exemple-fil-defilant.mp4
+sons: son-swipe-papier
 ---
 
 # Calque transparent qui défile

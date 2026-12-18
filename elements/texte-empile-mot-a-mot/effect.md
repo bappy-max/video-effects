@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #4c010e
 image_affiche: 50
 dependances: @remotion/google-fonts
+sons: son-pop
 ---
 
 # Texte qui s'empile mot à mot

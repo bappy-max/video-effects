@@ -12,6 +12,7 @@ hauteur: 260
 mode: component-owned-sequence
 fond_apercu: #4c010e
 image_affiche: 10
+sons: son-pop
 ---
 
 # Traits d'accent

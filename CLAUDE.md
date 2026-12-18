@@ -15,6 +15,7 @@ elements/<slug>/
   effect.md       la fiche : en-tête de métadonnées + texte en français
   preview.mp4     l'aperçu rendu (ne pas l'écrire à la main ; il est committé)
 medias/           fichiers d'exemple neutres (vidéos, photos) utilisés par les effets à médias
+medias/sons/      fichiers des bruitages de la catégorie Sons (partie 4)
 references/       vidéos de référence de la partie 3 (jamais committées)
 index.md          liste des effets, générée
 llms.txt          liste des effets pour le site, générée
@@ -28,7 +29,7 @@ Commandes :
 | Commande | Rôle |
 |---|---|
 | `npm run sync` | relit les fiches, régénère les listes et les compositions d'aperçu |
-| `npm run render-previews -- --element=<slug>` | rend `elements/<slug>/preview.mp4` |
+| `npm run render-previews -- --element=<slug>` | rend `elements/<slug>/preview.mp4` (`--categorie=Sons` : toute une catégorie) |
 | `npm run lint` | vérifie le code (règles des Elements, types) |
 | `npm run build` | sync + site statique dans `build/client` |
 | `npm run remotion:studio` | Studio Remotion avec un aperçu par effet |
@@ -127,6 +128,7 @@ chacune, pas de guillemets, pas de commentaires), puis le texte de la fiche.
 | `props_initiales` | non | props écrites à l'installation, en JSON sur une ligne : `{"fin": 500}` |
 | `dependances` | non | paquets Remotion nécessaires, séparés par des virgules : `@remotion/google-fonts` |
 | `medias` | non | fichier d'exemple de chaque réglage média, séparés par des virgules : `videoUrl=exemple-video-1.mp4` (le fichier est dans `medias/`) |
+| `sons` | non | bruitages de la catégorie Sons qui vont avec l'effet, séparés par des virgules : `son-tampon, son-pop-doux` |
 
 Puis le texte, avec exactement ces sections :
 
@@ -166,6 +168,10 @@ import { <NomPascal> } from "./<slug>.element";
 Si l'effet a des médias, ajouter dans « Quand l'utiliser » une ligne **Médias** : l'installation
 fournit le fichier d'exemple dans `public/<slug>/`, à remplacer par le sien dans le réglage `…Url`.
 Dans le tableau, le type d'un réglage média est `vidéo` / `photo` / `son` et son défaut `aucun`.
+
+Si l'effet fait un geste qui s'entend (un clic, une coche, un tampon, une transition, un texte qui
+s'écrit…), choisir dans la catégorie Sons de `index.md` un ou deux bruitages qui vont avec et les
+écrire dans la clé `sons`. S'il en manque un, le dire à l'utilisateur (partie 4).
 
 Les valeurs par défaut de la fiche doivent être **exactement** celles du code. En mode `wrapped`,
 l'exemple d'appel place l'effet dans une `<Sequence from={30} durationInFrames={...}>`.
@@ -243,7 +249,13 @@ Le projet vidéo doit être un projet Remotion (sinon en créer un avec `npx cre
    et changer le réglage, par exemple `videoUrl={staticFile("ma-video.mp4")}`. Ne jamais livrer une
    vidéo qui montre encore l'exemple « VOTRE VIDÉO » ; si l'utilisateur n'a pas fourni son média, le
    lui demander. On peut ensuite supprimer `public/<slug>/`.
-5. Ouvrir le Studio du projet (`npx remotion studio`) et vérifier l'effet à l'endroit voulu.
+   **Exception, la catégorie Sons** : le fichier téléchargé est le bruitage lui-même ; le garder.
+5. **Ajouter les bruitages** : pour chaque effet posé, regarder ses « Sons conseillés » (fiche et
+   llms.txt), installer le son comme un effet et le placer à l'image de l'action. La fiche du son
+   dit de combien d'images le démarrer plus tôt pour que son moment fort tombe sur l'action (un
+   whoosh avant une coupe, par exemple). Deux sons au plus au même moment, et pas un son à chaque
+   phrase.
+6. Ouvrir le Studio du projet (`npx remotion studio`) et vérifier l'effet à l'endroit voulu.
 
 Pour parcourir la bibliothèque directement dans le Studio d'un projet (menu Browse Elements) :
 `npx remotion elements add-library https://bappy-max.github.io/video-effects/`.
@@ -315,3 +327,27 @@ Regarder chaque colonne, corriger le composant là où la copie s'écarte (timin
 couleur), rendre à nouveau l'aperçu et recomparer. Trois tours au maximum, puis passer à l'étape 6 de
 la partie 1 en envoyant aussi `comparaison.png`, et dire franchement ce qui est proche et ce qui ne
 l'est pas.
+
+## 4. Ajouter un son à la catégorie Sons
+
+Un son est un effet comme les autres, de la catégorie `Sons` : il ne dessine rien et joue un fichier
+de `medias/sons/`. `elements/son-pop-doux/` est l'exemple à imiter.
+
+1. **Droits** : la bibliothèque est publique, chacun peut télécharger les fichiers. N'ajouter qu'un
+   son généré par l'utilisateur (ElevenLabs, sur un compte qui permet de le réutiliser), synthétisé
+   par code, ou sous licence libre (joindre alors le texte de la licence dans `medias/sons/`).
+   **Jamais** un son extrait d'une vidéo de référence ou trouvé sur Internet sans licence.
+2. **Fichier** : silence coupé avant et après (garder 5 à 10 ms avant l'attaque), fondu de sortie,
+   crête à −3 dBFS, 48 kHz, mp3 192 kb/s, nom court en français sans accents :
+   `medias/sons/<nom>.mp3`.
+3. **Effet** : copier `elements/son-pop-doux/` en `elements/son-<nom>/`, renommer le fichier `.tsx`,
+   le composant (`SonPopDoux` → `SonNom`) et le texte. Dans la fiche : `nom`, `tags` (commencer par
+   `son, bruitage, sfx`, puis la famille et les mots qui l'appellent), `description` (« Bruitage :
+   … »), `duree` = durée du son en images (arrondie au-dessus), `medias: sonUrl=sons/<nom>.mp3`.
+   Dans « Quand l'utiliser », la ligne **Placement** : à combien d'images du début tombe le moment
+   fort du son (le pic d'un whoosh, le claquement d'une porte), car l'effet démarre d'autant plus tôt.
+4. **Volume** : la valeur par défaut de `volume` équilibre le son avec les autres. Rendre l'aperçu
+   et l'écouter à côté de `son-pop-doux` (un détail), `son-tampon` (une action) et `son-impact-grave`
+   (un son fort) ; ajuster `volume` dans le code **et** la fiche.
+5. Ajouter le son dans la clé `sons` des effets visuels qui vont avec, puis suivre les étapes 4 à 6
+   de la partie 1. L'aperçu d'un son est une carte avec sa forme d'onde, et il garde le son.

@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #6b4a3a
 image_affiche: 30
 dependances: @remotion/google-fonts
+sons: son-impact, son-boom
 ---
 
 # Titre géant plein écran

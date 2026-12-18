@@ -11,6 +11,7 @@ largeur: plein-cadre
 mode: component-owned-sequence
 fond_apercu: #f4efe6
 image_affiche: 19
+sons: son-enveloppe, son-whoosh-doux
 ---
 
 # Transition papier déchiré

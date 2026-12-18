@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #3d4f63
 image_affiche: 20
 dependances: @remotion/google-fonts
+sons: son-tampon, son-pop-doux
 ---
 
 # Étiquette de statut

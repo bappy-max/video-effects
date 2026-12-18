@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 45
 dependances: @remotion/media
 medias: videoUrl=exemple-personne.mp4
+sons: son-whoosh-doux
 ---
 
 # Bande vidéo sur fond noir

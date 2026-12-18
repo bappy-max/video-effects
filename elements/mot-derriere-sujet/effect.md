@@ -14,6 +14,7 @@ fond_apercu: #fbf3d5
 image_affiche: 30
 dependances: @remotion/google-fonts
 medias: photoUrl=exemple-personne-detouree.png
+sons: son-whoosh-doux
 ---
 
 # Mot derrière un sujet détouré

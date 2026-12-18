@@ -14,6 +14,7 @@ fond_apercu: #a9c6f0
 image_affiche: 50
 dependances: @remotion/media, @remotion/google-fonts
 medias: videoUrl=exemple-personne.mp4
+sons: son-clic-doux
 ---
 
 # Téléphone avec une vidéo dans l'écran

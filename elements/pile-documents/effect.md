@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #c47a5a
 image_affiche: 40
 dependances: @remotion/google-fonts
+sons: son-feuille-glisse, son-papier
 ---
 
 # Pile de documents qui s'accumulent

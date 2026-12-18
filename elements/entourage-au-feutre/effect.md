@@ -12,6 +12,7 @@ hauteur: 220
 mode: component-owned-sequence
 fond_apercu: #f4efe6
 image_affiche: 30
+sons: son-feutre
 ---
 
 # Entourage au feutre

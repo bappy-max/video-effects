@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #4c010e
 image_affiche: 30
 dependances: @remotion/google-fonts
+sons: son-impact, son-feutre
 ---
 
 # Mot fort et annotation manuscrite

@@ -1,5 +1,5 @@
 // Rend l'aperçu elements/<slug>/preview.mp4 de chaque effet (ou d'un seul).
-// Usage : npm run render-previews -- [--element=<slug>] [--browser-executable=<chemin>]
+// Usage : npm run render-previews -- [--element=<slug>] [--categorie=<catégorie>] [--browser-executable=<chemin>]
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { bundle } from "@remotion/bundler";
@@ -9,6 +9,7 @@ import { synchroniser } from "./sync-registry.ts";
 const { values } = parseArgs({
   options: {
     element: { type: "string" },
+    categorie: { type: "string" },
     "browser-executable": { type: "string" },
     help: { type: "boolean", short: "h" },
   },
@@ -16,19 +17,20 @@ const { values } = parseArgs({
 
 if (values.help) {
   console.log(
-    "Usage : npm run render-previews -- [--element=<slug>] [--browser-executable=<chemin>]",
+    "Usage : npm run render-previews -- [--element=<slug>] [--categorie=<catégorie>] [--browser-executable=<chemin>]",
   );
   process.exit(0);
 }
 
 const fiches = synchroniser();
-const selection =
-  values.element === undefined
-    ? fiches
-    : fiches.filter(({ slug }) => slug === values.element);
+const selection = fiches.filter(
+  ({ slug, categorie }) =>
+    (values.element === undefined || slug === values.element) &&
+    (values.categorie === undefined || categorie === values.categorie),
+);
 
 if (selection.length === 0)
-  throw new Error(`Effet inconnu : ${values.element}`);
+  throw new Error(`Effet inconnu : ${values.element ?? values.categorie}`);
 
 const browserExecutable = values["browser-executable"] ?? null;
 
@@ -69,7 +71,8 @@ for (const fiche of selection) {
     crf: 28,
     // Couleurs identiques dans le navigateur et dans le Studio.
     colorSpace: "bt709",
-    muted: true,
+    // Les aperçus de la catégorie Sons gardent leur son ; les autres sont muets.
+    muted: fiche.categorie !== "Sons",
     // Aperçu léger : moitié de la taille de la composition (540x960 en vertical).
     scale: 0.5,
     outputLocation: sortie,

@@ -12,6 +12,7 @@ hauteur: plein-cadre
 mode: component-owned-sequence
 fond_apercu: #5f8a6a
 image_affiche: 6
+sons: son-froisse
 ---
 
 # Papier froissé qui se déplie

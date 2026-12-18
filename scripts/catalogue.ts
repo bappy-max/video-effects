@@ -27,12 +27,19 @@ const duree = (f: Fiche) =>
 
 const cellule = (texte: string) => texte.replaceAll("|", "\\|");
 
+const sonsConseilles = (f: Fiche) =>
+  f.sons.length === 0 ? "" : ` Sons conseillés : ${f.sons.join(", ")}.`;
+
+const PRESENTATION_SONS =
+  "La catégorie Sons regroupe des bruitages (clic, whoosh, tampon, notification…) : chaque son s'installe comme un effet, ne dessine rien et se pose sur l'image de l'action ; sa fiche dit à quelle image placer son moment fort. Les fiches des effets visuels citent les sons qui vont avec (« Sons conseillés »).";
+
 export const genererIndex = (fiches: Fiche[]) =>
   [
     "# Video Effects — index des effets",
     `> ${GENERE}`,
     "Bibliothèque d'effets vidéo Remotion. Chaque effet est un dossier `elements/<slug>/` qui contient le composant `<slug>.tsx`, la fiche `effect.md` (quand l'utiliser, réglages, exemple d'appel) et l'aperçu `preview.mp4`. Pour utiliser un effet dans un autre projet vidéo, suivre `AGENTS.md`.",
     `${fiches.length} effet${fiches.length > 1 ? "s" : ""}.`,
+    PRESENTATION_SONS,
     ...parCategorie(fiches).map(({ categorie, fiches: liste }) =>
       [
         `## ${categorie}`,
@@ -41,7 +48,7 @@ export const genererIndex = (fiches: Fiche[]) =>
         "|---|---|---|---|---|",
         ...liste.map(
           (f) =>
-            `| [${cellule(f.nom)}](elements/${f.slug}/effect.md) \`${f.slug}\` | ${cellule(f.tags.join(", "))} | ${duree(f)} | ${f.loopable ? "oui" : "non"} | ${cellule(f.description)} |`,
+            `| [${cellule(f.nom)}](elements/${f.slug}/effect.md) \`${f.slug}\` | ${cellule(f.tags.join(", "))} | ${duree(f)} | ${f.loopable ? "oui" : "non"} | ${cellule(f.description + sonsConseilles(f))} |`,
         ),
       ].join("\n"),
     ),
@@ -53,13 +60,14 @@ export const genererLlmsTxt = (fiches: Fiche[], siteUrl: string) =>
     "# Video Effects",
     "> Bibliothèque d'effets vidéo pour Remotion, avec des fiches en français. Chaque effet a une page avec un aperçu, une fiche (quand l'utiliser, réglages, exemple d'appel), son code source et sa commande d'installation.",
     `Pour installer un effet dans un projet Remotion : \`npx remotion elements use ${siteUrl || "<adresse-du-site>"}/elements/<slug> --composition <composition-id> --yes\`. Le document Markdown de chaque effet, en lien ci-dessous, contient la fiche, la commande et le code source à copier.`,
+    PRESENTATION_SONS,
     ...parCategorie(fiches).map(({ categorie, fiches: liste }) =>
       [
         `## ${categorie}`,
         "",
         ...liste.map(
           (f) =>
-            `- [${f.nom}](${siteUrl}/elements/${f.slug}.md): ${f.description} Tags : ${f.tags.join(", ")}. Durée : ${duree(f)}. Loopable : ${f.loopable ? "oui" : "non"}.`,
+            `- [${f.nom}](${siteUrl}/elements/${f.slug}.md): ${f.description} Tags : ${f.tags.join(", ")}. Durée : ${duree(f)}. Loopable : ${f.loopable ? "oui" : "non"}.${sonsConseilles(f)}`,
         ),
       ].join("\n"),
     ),

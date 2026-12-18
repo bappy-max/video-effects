@@ -12,6 +12,7 @@ hauteur: 260
 mode: component-owned-sequence
 fond_apercu: #f4efe6
 image_affiche: 75
+sons: son-compteur, son-tick
 ---
 
 # Compteur animé

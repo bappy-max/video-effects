@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 24
 dependances: @remotion/media
 medias: videoAUrl=exemple-video-1.mp4, videoBUrl=exemple-personne.mp4
+sons: son-whoosh-doux
 ---
 
 # Transition tourbillon flou

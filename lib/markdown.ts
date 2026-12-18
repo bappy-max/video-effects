@@ -1,4 +1,8 @@
-import { CATEGORIE_SOUS_TITRES, type CatalogEntry } from "./element-payload";
+import {
+  CATEGORIE_SONS,
+  CATEGORIE_SOUS_TITRES,
+  type CatalogEntry,
+} from "./element-payload";
 import { getFicheBody } from "./fiche";
 import { withBase } from "./base";
 
@@ -76,15 +80,35 @@ export const getElementMarkdown = ({
       `npx remotion elements use ${pageUrl ?? "<url>"} --composition <composition-id> --yes`,
     ),
     `${pageUrl === null ? `Remplacer \`<url>\` par l'adresse complète de la page \`/elements/${definition.slug}\` (l'adresse de ce document sans \`.md\`). ` : ""}Remplacer \`<composition-id>\` par l'identifiant de la composition. La commande installe les dépendances, copie le code dans le projet et ajoute l'effet à la composition. Voir [\`npx remotion elements use\`](https://www.remotion.dev/docs/cli/elements/use.md).`,
-    ...(Object.keys(definition.medias).length === 0
+    ...(definition.sons.length === 0
       ? []
       : [
+          "## Sons conseillés",
+          `Bruitages de la bibliothèque qui vont avec cet effet (catégorie Sons) : ${definition.sons.map((son) => `[\`${son}\`](${son}.md)`).join(", ")}. Les installer comme un effet et les poser sur l'image de l'action.`,
+        ]),
+    ...(Object.keys(definition.medias).length === 0
+      ? []
+      : definition.category === CATEGORIE_SONS
+        ? [
+            "## Fichier son",
+            `La commande d'installation télécharge le fichier son dans \`public/${definition.slug}/\` du projet et le branche sur l'effet. C'est le bruitage lui-même : **le garder**. On peut aussi mettre un autre son dans le réglage (\`staticFile("mon-son.mp3")\` pour un fichier du dossier \`public/\`).`,
+            Object.entries(definition.medias)
+              .map(([reglage, fichier]) => {
+                const asset = definition.assets.find(
+                  ({ path }) => path === `${definition.slug}/${fichier.split("/").pop()}`,
+                );
+                const adresse = asset?.type === "url" ? asset.url : fichier;
+                return `- \`${reglage}\` : \`${fichier.split("/").pop()}\` (${adresse})`;
+              })
+              .join("\n"),
+          ]
+        : [
           "## Médias d'exemple",
           `Cet effet utilise une vidéo ou une image. La commande d'installation télécharge un fichier d'exemple dans \`public/${definition.slug}/\` du projet et le branche sur l'effet. **Le remplacer par son propre fichier** : changer le réglage (\`staticFile("mon-fichier.mp4")\` pour un fichier du dossier \`public/\`, ou une adresse https).`,
           Object.entries(definition.medias)
             .map(([reglage, fichier]) => {
               const asset = definition.assets.find(
-                ({ path }) => path === `${definition.slug}/${fichier}`,
+                ({ path }) => path === `${definition.slug}/${fichier.split("/").pop()}`,
               );
               const adresse = asset?.type === "url" ? asset.url : fichier;
               return `- \`${reglage}\` : exemple \`${fichier}\` (${adresse})`;

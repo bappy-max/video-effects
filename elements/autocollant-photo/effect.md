@@ -14,6 +14,7 @@ fond_apercu: #2f3b52
 image_affiche: 30
 dependances: @remotion/google-fonts
 medias: photoUrl=exemple-objet-detoure.png
+sons: son-pop-doux
 ---
 
 # Autocollant photo

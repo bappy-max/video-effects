@@ -12,6 +12,7 @@ hauteur: 440
 mode: component-owned-sequence
 fond_apercu: #6d7f99
 image_affiche: 25
+sons: son-pop, son-plink
 ---
 
 # Autocollants qui surgissent

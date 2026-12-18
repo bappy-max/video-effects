@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 45
 dependances: @remotion/media
 medias: video1Url=exemple-video-1.mp4, video2Url=exemple-personne.mp4, video3Url=exemple-video-3.mp4
+sons: son-whoosh
 ---
 
 # Écran partagé en trois bandes

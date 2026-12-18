@@ -13,6 +13,7 @@ mode: component-owned-sequence
 image_affiche: 25
 dependances: @remotion/media
 medias: videoAUrl=exemple-video-2.mp4, videoBUrl=exemple-personne.mp4
+sons: son-enveloppe
 ---
 
 # Déchirure entre deux vidéos

@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #f4efe6
 image_affiche: 75
 dependances: @remotion/google-fonts
+sons: son-pop-doux, son-plink
 ---
 
 # Liste qui se coche

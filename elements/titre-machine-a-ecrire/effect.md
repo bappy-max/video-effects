@@ -12,6 +12,7 @@ hauteur: 300
 mode: component-owned-sequence
 fond_apercu: #f4efe6
 image_affiche: 70
+sons: son-key, son-clavier
 ---
 
 # Titre machine à écrire

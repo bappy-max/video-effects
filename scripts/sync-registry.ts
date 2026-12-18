@@ -33,6 +33,8 @@ export type Fiche = {
   dependances: string[];
   // Réglage → fichier d'exemple du dossier medias/ (ex. { videoUrl: "exemple-video-1.mp4" }).
   medias: Record<string, string>;
+  // Effets de la catégorie Sons conseillés avec cet effet (ex. ["son-tampon"]).
+  sons: string[];
   composant: string;
   corps: string;
 };
@@ -182,17 +184,42 @@ export const lireFiche = (slug: string): Fiche => {
           .filter(Boolean)
       : [],
     medias: lireMedias(champs.medias, slug),
+    sons: champs.sons
+      ? champs.sons
+          .split(",")
+          .map((nom) => nom.trim())
+          .filter(Boolean)
+      : [],
     composant,
     corps: bloc[2].trim(),
   };
 };
 
-export const lireToutesLesFiches = () =>
-  readdirSync(DOSSIER, { withFileTypes: true })
+export const CATEGORIE_SONS = "Sons";
+
+export const lireToutesLesFiches = () => {
+  const fiches = readdirSync(DOSSIER, { withFileTypes: true })
     .filter((entree) => entree.isDirectory())
     .map((entree) => entree.name)
     .sort()
     .map(lireFiche);
+  // Chaque son conseillé doit être un effet de la catégorie Sons.
+  for (const fiche of fiches) {
+    for (const son of fiche.sons) {
+      if (!fiches.some((f) => f.slug === son && f.categorie === CATEGORIE_SONS)) {
+        throw new Error(
+          `${fiche.slug}/effect.md : « sons » cite « ${son} », qui n'est pas un effet de la catégorie ${CATEGORIE_SONS}`,
+        );
+      }
+    }
+  }
+  return fiches;
+};
+
+// Un média du dossier medias/ (éventuellement dans un sous-dossier, comme medias/sons/)
+// est installé directement dans public/<slug>/ du projet.
+const cheminInstalle = (slug: string, fichier: string) =>
+  `${slug}/${path.basename(fichier)}`;
 
 const ENTETE =
   "// Fichier généré par `npm run sync` à partir des fiches effect.md. Ne pas modifier à la main.\n";
@@ -225,13 +252,14 @@ export const synchroniser = () => {
         : Object.fromEntries(
             Object.entries(fiche.medias).map(([reglage, fichier]) => [
               reglage,
-              { __remotion_element_asset: `${fiche.slug}/${fichier}` },
+              { __remotion_element_asset: cheminInstalle(fiche.slug, fichier) },
             ]),
           ),
     dependencies: fiche.dependances.map((name) => ({ name, version: null })),
     medias: fiche.medias,
+    sons: fiche.sons,
     assets: Object.values(fiche.medias).map((fichier) => ({
-      path: `${fiche.slug}/${fichier}`,
+      path: cheminInstalle(fiche.slug, fichier),
       type: "url" as const,
       url: `${siteUrl}/medias/${fichier}`,
     })),
@@ -266,6 +294,7 @@ export type ElementDefinition = {
   installationProps: ElementInitialProps | null;
   dependencies: readonly ElementDependency[];
   medias: Readonly<Record<string, string>>;
+  sons: readonly string[];
   assets: readonly ElementAsset[];
 };
 
@@ -325,6 +354,7 @@ ${definitions
 
   mkdirSync("public/medias", { recursive: true });
   for (const fichier of new Set(fiches.flatMap((f) => Object.values(f.medias)))) {
+    mkdirSync(path.dirname(path.join("public/medias", fichier)), { recursive: true });
     copyFileSync(path.join(MEDIAS, fichier), path.join("public/medias", fichier));
   }
 

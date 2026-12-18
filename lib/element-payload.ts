@@ -3,6 +3,7 @@ import { elements } from "../elements/registry";
 
 // Les effets de cette catégorie sont installés comme styles de sous-titres.
 export const CATEGORIE_SOUS_TITRES = "Sous-titres";
+export const CATEGORIE_SONS = "Sons";
 
 const sources = import.meta.glob<string>("../elements/*/*.tsx", {
   query: "?raw",

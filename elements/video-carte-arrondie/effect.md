@@ -14,6 +14,7 @@ fond_apercu: #4c010e
 image_affiche: 45
 dependances: @remotion/media
 medias: videoUrl=exemple-video-1.mp4
+sons: son-whoosh-doux
 ---
 
 # Vidéo dans une carte arrondie

@@ -13,6 +13,7 @@ mode: component-owned-sequence
 fond_apercu: #4a5b78
 image_affiche: 6
 dependances: @remotion/google-fonts
+sons: son-chime
 ---
 
 # Mot qui apparaît dans des paillettes
