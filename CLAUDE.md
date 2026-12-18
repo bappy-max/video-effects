@@ -74,11 +74,18 @@ Règles obligatoires (le lint en vérifie une partie) :
   reçoit par un réglage dont le nom finit par `Url` (`videoUrl`, `photoUrl`…), de type `asset` dans le
   schéma (`{ type: "asset", assetType: "video", default: undefined, description: "…" }`), **sans
   valeur par défaut écrite dans le code**, et n'affiche rien tant qu'il est vide. Pour l'aperçu et
-  l'installation, l'effet utilise un **fichier d'exemple** du dossier `medias/` : réutiliser un fichier
-  existant si possible ; sinon en fabriquer un neutre (dégradé, formes simples, texte « VOTRE VIDÉO »),
-  court et léger (moins de 1 Mo). **Jamais** une vidéo de référence, une image trouvée sur Internet,
-  une personne, un logo ou une marque. Déclarer le lien dans la fiche avec la clé `medias`. Un
-  `<Video>` ou un `<Img>` reçoit un `name` (« Vidéo », « Photo ») pour le Studio.
+  l'installation, l'effet utilise un **fichier d'exemple** du dossier `medias/`. Réutiliser d'abord
+  ceux qui existent :
+  - `exemple-video-1.mp4`, `exemple-video-2.mp4`, `exemple-video-3.mp4` : dégradés animés avec
+    « VOTRE VIDÉO », « VOTRE 2E VIDÉO », « VOTRE 3E VIDÉO » ;
+  - `exemple-personne.mp4` : une personne inventée, dessinée, immobile sur un quai au décor animé ;
+  - `exemple-personne-detouree.png` : la même personne détourée (PNG transparent, même cadrage) ;
+  - `exemple-fil-defilant.mp4` : un faux fil de cartes à gros titres qui défile.
+
+  Sinon en fabriquer un neutre (dégradé, formes simples, personnage dessiné), court et léger (moins
+  de 1 Mo). **Jamais** une vidéo de référence ni une image tirée d'elle, une image trouvée sur
+  Internet, une vraie personne, un logo ou une marque. Déclarer le lien dans la fiche avec la clé
+  `medias`. Un `<Video>` ou un `<Img>` reçoit un `name` (« Vidéo », « Photo ») pour le Studio.
 - **Noms et commentaires en français**, props comprises (`couleur`, `taillePolice`, `duree`…).
 
 Choisir le mode d'installation :

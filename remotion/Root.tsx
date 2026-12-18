@@ -6,6 +6,24 @@ export const RemotionRoot = () => {
   return (
     <>
       <Composition
+        id="arret-sur-image-craie"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={75}
+        defaultProps={{ slug: "arret-sur-image-craie" }}
+      />
+      <Composition
+        id="calque-transparent-defile"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "calque-transparent-defile" }}
+      />
+      <Composition
         id="compteur-anime"
         component={ElementPreview}
         width={1080}
@@ -13,6 +31,33 @@ export const RemotionRoot = () => {
         fps={30}
         durationInFrames={90}
         defaultProps={{ slug: "compteur-anime" }}
+      />
+      <Composition
+        id="curseur-clic"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={30}
+        defaultProps={{ slug: "curseur-clic" }}
+      />
+      <Composition
+        id="dechirure-entre-videos"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={60}
+        defaultProps={{ slug: "dechirure-entre-videos" }}
+      />
+      <Composition
+        id="ecran-partage-trois-bandes"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "ecran-partage-trois-bandes" }}
       />
       <Composition
         id="entourage-au-feutre"
@@ -49,6 +94,15 @@ export const RemotionRoot = () => {
         fps={30}
         durationInFrames={90}
         defaultProps={{ slug: "liste-cochee" }}
+      />
+      <Composition
+        id="mot-derriere-sujet"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={60}
+        defaultProps={{ slug: "mot-derriere-sujet" }}
       />
       <Composition
         id="mot-fort-annotation"

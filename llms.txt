@@ -6,6 +6,7 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use htt
 
 ## Annotations
 
+- [Curseur qui clique](https://bappy-max.github.io/video-effects/elements/curseur-clic.md): Une petite main (ou une flèche de souris) arrive en glissant, clique, et un cercle s'élargit au point du clic. Tags : curseur, clic, cliquer, main, souris, pointeur, bouton, lien, interface, tutoriel. Durée : 1 s. Loopable : non.
 - [Entourage au feutre](https://bappy-max.github.io/video-effects/elements/entourage-au-feutre.md): Un cercle tracé à main levée, en deux tours de feutre, qui se dessine autour d'un mot, d'une date ou d'un détail. Tags : cercle, entourer, feutre, stylo, dessin, main levée, surligner, annotation, date. Durée : 1,5 s. Loopable : non.
 - [Flèche dessinée](https://bappy-max.github.io/video-effects/elements/fleche-dessinee.md): Une flèche tracée à main levée qui se dessine puis reçoit sa pointe, pour montrer un détail à l'écran. Tags : flèche, pointer, montrer, dessin, main levée, feutre, stylo, annotation, indiquer. Durée : 1,5 s. Loopable : non.
 - [Surligneur](https://bappy-max.github.io/video-effects/elements/surligneur.md): Un coup de surligneur fluo qui passe de gauche à droite sous une phrase ou un mot. Tags : surligner, surligneur, fluo, stabilo, marqueur, mettre en avant, phrase, document, texte. Durée : 1,5 s. Loopable : non.
@@ -26,15 +27,20 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use htt
 ## Textes
 
 - [Liste qui se coche](https://bappy-max.github.io/video-effects/elements/liste-cochee.md): Une liste dont les lignes arrivent une à une et se cochent en vert au fur et à mesure. Tags : liste, checklist, coche, cocher, case, étapes, tâches, à faire, validé, points. Durée : 3 s. Loopable : non.
+- [Mot derrière un sujet détouré](https://bappy-max.github.io/video-effects/elements/mot-derriere-sujet.md): Un sujet détouré posé en bas de l'écran, un mot géant qui apparaît derrière lui et un petit texte devant. Tags : texte derrière, détourage, collage, sujet, personne, photo détourée, profondeur, mot géant, titre, magazine. Durée : 2 s. Loopable : non.
 - [Mot fort et annotation manuscrite](https://bappy-max.github.io/video-effects/elements/mot-fort-annotation.md): Un mot ou un chiffre très gras qui apparaît d'un coup, puis un petit mot manuscrit qui s'accroche en biais en dessous. Tags : titre, mot, chiffre, manuscrit, annotation, calligraphie, emphase, reel, tiktok. Durée : 1,5 s. Loopable : non.
 - [Texte qui s'empile mot à mot](https://bappy-max.github.io/video-effects/elements/texte-empile-mot-a-mot.md): Une phrase qui se construit mot après mot sur plusieurs lignes, en mêlant lettres grasses et mots manuscrits. Tags : texte, mot à mot, phrase, empilement, manuscrit, citation, accroche, reel, tiktok. Durée : 2 s. Loopable : non.
 - [Titre machine à écrire](https://bappy-max.github.io/video-effects/elements/titre-machine-a-ecrire.md): Un titre qui s'écrit lettre par lettre, façon machine à écrire, avec un curseur qui clignote à la fin. Tags : titre, texte, machine à écrire, dactylo, frappe, lettre par lettre, curseur, typewriter. Durée : 3 s. Loopable : non.
 
 ## Transitions
 
+- [Déchirure entre deux vidéos](https://bappy-max.github.io/video-effects/elements/dechirure-entre-videos.md): La première vidéo se fige, se fend et part en trois morceaux de papier déchiré qui révèlent la seconde, en option façon vieux film. Tags : transition, papier déchiré, déchirure, collage, morceaux, vieux film, noir et blanc, grain, rayures, deux vidéos. Durée : 2 s. Loopable : non.
 - [Transition papier déchiré](https://bappy-max.github.io/video-effects/elements/transition-papier-dechire.md): Une feuille de couleur qui se fissure puis se déchire en trois morceaux qui s'envolent, révélant l'image en dessous. Tags : transition, papier, déchirure, déchiré, révélation, collage, image par image. Durée : 1 s. Loopable : non.
 
 ## Vidéo
 
+- [Arrêt sur image et contour à la craie](https://bappy-max.github.io/video-effects/elements/arret-sur-image-craie.md): La vidéo se fige, le fond passe en noir et blanc et le sujet détouré reste en couleur, entouré d'un trait de craie blanche. Tags : arrêt sur image, freeze, figer, détourage, contour, craie, autocollant, sticker, présentation, noir et blanc. Durée : 2,5 s. Loopable : non.
+- [Calque transparent qui défile](https://bappy-max.github.io/video-effects/elements/calque-transparent-defile.md): Une seconde vidéo à demi transparente glisse vers le haut par-dessus la première, comme un écran qu'on fait défiler. Tags : double exposition, transparence, superposition, calque, défilement, scroll, fil, écran, fondu, ambiance. Durée : 3 s. Loopable : non.
+- [Écran partagé en trois bandes](https://bappy-max.github.io/video-effects/elements/ecran-partage-trois-bandes.md): Trois vidéos empilées en bandes horizontales, qui glissent l'une après l'autre depuis les côtés. Tags : écran partagé, split screen, trois vidéos, bandes, mosaïque, montage, plusieurs plans, comparaison. Durée : 3 s. Loopable : non.
 - [Vidéo dans une carte arrondie](https://bappy-max.github.io/video-effects/elements/video-carte-arrondie.md): Une vidéo posée dans une carte aux coins arrondis, à placer sur un fond uni entre deux lignes de texte. Tags : vidéo, carte, cadre, coins arrondis, vignette, image dans l'image, fond uni, reel, tiktok. Durée : 3 s. Loopable : non.
 
