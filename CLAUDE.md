@@ -198,14 +198,17 @@ Pour **modifier** un effet existant : changer le composant et/ou la fiche, puis 
 
 Le projet vidéo doit être un projet Remotion (sinon en créer un avec `npx create-video@latest --blank`).
 
-1. **Lire la liste des effets** : `llms.txt` sur le site de la bibliothèque, ou `index.md` à la racine
-   de ce dépôt. Chaque ligne donne le nom, la description, les tags, la durée et si l'effet boucle.
+- Site de la bibliothèque : https://bappy-max.github.io/video-effects/
+- Liste des effets pour les IA : https://bappy-max.github.io/video-effects/llms.txt
+- Dépôt : https://github.com/bappy-max/video-effects (public)
+
+1. **Lire la liste des effets** : https://bappy-max.github.io/video-effects/llms.txt, ou `index.md` à la racine de ce dépôt. Chaque ligne donne le nom, la description, les tags, la durée et si l'effet boucle.
 2. **Choisir les effets** qui servent le script : chercher par tags, puis lire la section
-   « Quand l'utiliser » de la fiche (`elements/<slug>/effect.md`, ou la page `/elements/<slug>.md` du site).
+   « Quand l'utiliser » de la fiche (`elements/<slug>/effect.md`, ou la page https://bappy-max.github.io/video-effects/elements/<slug>.md).
    Ne pas prendre un effet dont la fiche dit « À éviter » pour ce cas.
 3. **Installer l'effet**, au choix :
    - depuis le site (le plus simple) :
-     `npx remotion elements use <adresse-du-site>/elements/<slug> --composition <id-de-composition> --yes`.
+     `npx remotion elements use https://bappy-max.github.io/video-effects/elements/<slug> --composition <id-de-composition> --yes`.
      La commande copie le code, installe les dépendances et place l'effet au début de la composition ;
    - à la main, depuis le dépôt : copier `elements/<slug>/<slug>.tsx` dans le projet sous
      `<slug>.element.tsx`, installer les paquets de `dependances` (`npx remotion add <paquet>`), puis
@@ -214,6 +217,9 @@ Le projet vidéo doit être un projet Remotion (sinon en créer un avec `npx cre
    `from` et `durationInFrames` pour le moment d'apparition, puis les réglages (texte, couleurs, valeurs).
    Le code copié appartient au projet : on peut l'adapter librement.
 5. Ouvrir le Studio du projet (`npx remotion studio`) et vérifier l'effet à l'endroit voulu.
+
+Pour parcourir la bibliothèque directement dans le Studio d'un projet (menu Browse Elements) :
+`npx remotion elements add-library https://bappy-max.github.io/video-effects/`.
 
 ## 3. Variante : ajouter un effet à partir d'une vidéo de référence
 

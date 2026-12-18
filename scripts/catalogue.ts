@@ -4,6 +4,9 @@
 import { writeFileSync } from "node:fs";
 import type { Fiche } from "./sync-registry.ts";
 
+// Adresse publique du site (GitHub Pages). SITE_URL la remplace au besoin.
+const SITE_PUBLIC = "https://bappy-max.github.io/video-effects";
+
 const GENERE =
   "Fichier généré par `npm run sync` à partir des fiches effect.md. Ne pas modifier à la main.";
 
@@ -61,7 +64,7 @@ export const genererLlmsTxt = (fiches: Fiche[], siteUrl: string) =>
 
 export const ecrireCatalogue = (fiches: Fiche[]) => {
   // Adresse publique du site, sans « / » final (voir l'étape de déploiement).
-  const siteUrl = (process.env.SITE_URL ?? "").replace(/\/$/, "");
+  const siteUrl = (process.env.SITE_URL ?? SITE_PUBLIC).replace(/\/$/, "");
   const llms = genererLlmsTxt(fiches, siteUrl);
   writeFileSync("index.md", genererIndex(fiches));
   writeFileSync("llms.txt", llms);

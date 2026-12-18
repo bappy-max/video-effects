@@ -5,6 +5,8 @@ dans un projet vidéo, avec un aperçu, une fiche en français et un site de rec
 
 Construite à partir du [template officiel Element Library](https://github.com/remotion-dev/template-element-library).
 
+Site : **https://bappy-max.github.io/video-effects/**
+
 ## Ajouter un effet
 
 Demander à l'IA (Claude Code ou Codex) : « Ajoute un effet … ». Elle suit la recette de `CLAUDE.md`
@@ -41,7 +43,7 @@ BASE_PATH=/video-effects/ SITE_URL=http://localhost:3000/video-effects npm run b
 ```
 
 Pour voir la bibliothèque dans le Studio d'un projet vidéo :
-`npx remotion elements add-library <adresse-du-site>`.
+`npx remotion elements add-library https://bappy-max.github.io/video-effects/`.
 
 ## Licence
 
