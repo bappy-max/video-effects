@@ -80,7 +80,8 @@ Règles obligatoires (le lint en vérifie une partie) :
     « VOTRE VIDÉO », « VOTRE 2E VIDÉO », « VOTRE 3E VIDÉO » ;
   - `exemple-personne.mp4` : une personne inventée, dessinée, immobile sur un quai au décor animé ;
   - `exemple-personne-detouree.png` : la même personne détourée (PNG transparent, même cadrage) ;
-  - `exemple-fil-defilant.mp4` : un faux fil de cartes à gros titres qui défile.
+  - `exemple-fil-defilant.mp4` : un faux fil de cartes à gros titres qui défile ;
+  - `exemple-objet-detoure.png` : une petite maison dessinée, détourée (PNG transparent, carré).
 
   Sinon en fabriquer un neutre (dégradé, formes simples, personnage dessiné), court et léger (moins
   de 1 Mo). **Jamais** une vidéo de référence ni une image tirée d'elle, une image trouvée sur

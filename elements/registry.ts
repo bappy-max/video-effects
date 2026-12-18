@@ -89,6 +89,141 @@ export const elements: readonly ElementDefinition[] = [
     ]
   },
   {
+    "slug": "autocollant-photo",
+    "displayName": "Autocollant photo",
+    "category": "Annotations",
+    "tags": [
+      "autocollant",
+      "sticker",
+      "photo détourée",
+      "image",
+      "objet",
+      "découpé",
+      "bord blanc",
+      "flotter",
+      "titre",
+      "décoration"
+    ],
+    "description": "Une image détourée surgit avec un bord blanc d'autocollant et une ombre, un petit titre manuscrit dessous, puis flotte doucement.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 60,
+    "posterFrame": 30,
+    "previewBackground": "#2f3b52",
+    "dimensions": {
+      "width": 460,
+      "height": 520
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "photoUrl": {
+        "__remotion_element_asset": "autocollant-photo/exemple-objet-detoure.png"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {
+      "photoUrl": "exemple-objet-detoure.png"
+    },
+    "assets": [
+      {
+        "path": "autocollant-photo/exemple-objet-detoure.png",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-objet-detoure.png"
+      }
+    ]
+  },
+  {
+    "slug": "autocollants-surgissent",
+    "displayName": "Autocollants qui surgissent",
+    "category": "Annotations",
+    "tags": [
+      "autocollants",
+      "stickers",
+      "étoiles",
+      "cœurs",
+      "étoiles de mer",
+      "décoration",
+      "pop",
+      "mignon",
+      "accent",
+      "mot"
+    ],
+    "description": "Des étoiles, des cœurs ou des étoiles de mer surgissent un par un autour d'un mot, puis frétillent par petits à-coups.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 25,
+    "previewBackground": "#6d7f99",
+    "dimensions": {
+      "width": 820,
+      "height": 440
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "bande-video-fond-noir",
+    "displayName": "Bande vidéo sur fond noir",
+    "category": "Vidéo",
+    "tags": [
+      "bande",
+      "format cinéma",
+      "letterbox",
+      "panoramique",
+      "fond noir",
+      "vidéo",
+      "cinématographique",
+      "texte autour",
+      "rideau"
+    ],
+    "description": "La vidéo s'ouvre en bande horizontale au milieu d'un écran noir, façon format cinéma, en laissant de la place au texte au-dessus et en dessous.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 45,
+    "previewBackground": "#f4efe6",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoUrl": {
+        "__remotion_element_asset": "bande-video-fond-noir/exemple-personne.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoUrl": "exemple-personne.mp4"
+    },
+    "assets": [
+      {
+        "path": "bande-video-fond-noir/exemple-personne.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-personne.mp4"
+      }
+    ]
+  },
+  {
     "slug": "calque-transparent-defile",
     "displayName": "Calque transparent qui défile",
     "category": "Vidéo",
@@ -271,6 +406,63 @@ export const elements: readonly ElementDefinition[] = [
     ]
   },
   {
+    "slug": "dechirure-verticale",
+    "displayName": "Déchirure verticale qui s'ouvre",
+    "category": "Transitions",
+    "tags": [
+      "transition",
+      "déchirure",
+      "papier déchiré",
+      "fente",
+      "ouvrir",
+      "révéler",
+      "collage",
+      "deux vidéos",
+      "noir et blanc"
+    ],
+    "description": "Une fente déchirée s'ouvre au milieu de la vidéo ; ses deux moitiés aux bords de papier blanc s'écartent et révèlent la seconde vidéo.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 28,
+    "previewBackground": "#f4efe6",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoAUrl": {
+        "__remotion_element_asset": "dechirure-verticale/exemple-video-3.mp4"
+      },
+      "videoBUrl": {
+        "__remotion_element_asset": "dechirure-verticale/exemple-personne.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoAUrl": "exemple-video-3.mp4",
+      "videoBUrl": "exemple-personne.mp4"
+    },
+    "assets": [
+      {
+        "path": "dechirure-verticale/exemple-video-3.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-video-3.mp4"
+      },
+      {
+        "path": "dechirure-verticale/exemple-personne.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-personne.mp4"
+      }
+    ]
+  },
+  {
     "slug": "ecran-partage-trois-bandes",
     "displayName": "Écran partagé en trois bandes",
     "category": "Vidéo",
@@ -370,6 +562,46 @@ export const elements: readonly ElementDefinition[] = [
     "assets": []
   },
   {
+    "slug": "etiquette-statut",
+    "displayName": "Étiquette de statut",
+    "category": "Habillage",
+    "tags": [
+      "étiquette",
+      "statut",
+      "payé",
+      "vu",
+      "envoyé",
+      "validé",
+      "coche",
+      "badge",
+      "confirmation",
+      "message"
+    ],
+    "description": "Une étiquette blanche surgit avec un rebond, son icône (coche, croix, horloge, envoi) se dessine devant un mot court.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 20,
+    "previewBackground": "#3d4f63",
+    "dimensions": {
+      "width": 480,
+      "height": 180
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
     "slug": "fleche-dessinee",
     "displayName": "Flèche dessinée",
     "category": "Annotations",
@@ -424,6 +656,38 @@ export const elements: readonly ElementDefinition[] = [
     "fps": 30,
     "durationInFrames": 60,
     "posterFrame": 30,
+    "previewBackground": "#f4efe6",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "fond-papier-froisse",
+    "displayName": "Fond papier froissé",
+    "category": "Fonds",
+    "tags": [
+      "fond",
+      "papier",
+      "froissé",
+      "chiffonné",
+      "texture",
+      "plis",
+      "relief",
+      "collage",
+      "artisanal",
+      "bleu"
+    ],
+    "description": "Un fond plein cadre de papier chiffonné, avec ses plis et ses ombres, fabriqué en code et de la couleur voulue.",
+    "loopable": true,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 60,
+    "posterFrame": 0,
     "previewBackground": "#f4efe6",
     "dimensions": null,
     "installationMode": "component-owned-sequence",
@@ -612,6 +876,45 @@ export const elements: readonly ElementDefinition[] = [
     "assets": []
   },
   {
+    "slug": "mot-paillettes",
+    "displayName": "Mot qui apparaît dans des paillettes",
+    "category": "Textes",
+    "tags": [
+      "paillettes",
+      "étincelles",
+      "scintillement",
+      "magie",
+      "rêve",
+      "apparition",
+      "mot",
+      "brillant",
+      "flash"
+    ],
+    "description": "Un flash blanc, une gerbe de paillettes qui s'éteint, et le mot sort du flou à sa place.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 6,
+    "previewBackground": "#4a5b78",
+    "dimensions": {
+      "width": 900,
+      "height": 260
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
     "slug": "notification-telephone",
     "displayName": "Notification de téléphone",
     "category": "Habillage",
@@ -638,6 +941,117 @@ export const elements: readonly ElementDefinition[] = [
     "dimensions": {
       "width": 960,
       "height": 220
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "papier-qui-se-deplie",
+    "displayName": "Papier froissé qui se déplie",
+    "category": "Transitions",
+    "tags": [
+      "transition",
+      "papier",
+      "froissé",
+      "boule",
+      "déplier",
+      "page blanche",
+      "collage",
+      "recouvrir",
+      "fondu au blanc"
+    ],
+    "description": "Une boule de papier froissé arrive, grossit et se déplie jusqu'à recouvrir l'écran d'une page blanche.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 30,
+    "posterFrame": 6,
+    "previewBackground": "#5f8a6a",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "pile-documents",
+    "displayName": "Pile de documents qui s'accumulent",
+    "category": "Habillage",
+    "tags": [
+      "documents",
+      "papiers",
+      "pile",
+      "accumulation",
+      "quittances",
+      "factures",
+      "relances",
+      "paperasse",
+      "administratif",
+      "cartes"
+    ],
+    "description": "Des documents blancs arrivent un à un de chaque côté, en biais, et s'empilent jusqu'à recouvrir l'écran.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 60,
+    "posterFrame": 40,
+    "previewBackground": "#c47a5a",
+    "dimensions": {
+      "width": 900,
+      "height": 1200
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "sous-titres-multicolores",
+    "displayName": "Sous-titres mot à mot multicolores",
+    "category": "Sous-titres",
+    "tags": [
+      "sous-titres",
+      "mot à mot",
+      "karaoké",
+      "texte",
+      "multicolore",
+      "manuscrit",
+      "reel",
+      "tiktok",
+      "dynamique",
+      "voix off"
+    ],
+    "description": "Un mot à la fois au centre de l'écran, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 40,
+    "previewBackground": "#3b3f4a",
+    "dimensions": {
+      "width": 1000,
+      "height": 240
     },
     "installationMode": "component-owned-sequence",
     "initialProps": null,
@@ -686,6 +1100,62 @@ export const elements: readonly ElementDefinition[] = [
     "assets": []
   },
   {
+    "slug": "telephone-video",
+    "displayName": "Téléphone avec une vidéo dans l'écran",
+    "category": "Vidéo",
+    "tags": [
+      "téléphone",
+      "smartphone",
+      "maquette",
+      "mockup",
+      "écran",
+      "vidéo",
+      "écran verrouillé",
+      "heure",
+      "application",
+      "story"
+    ],
+    "description": "Un téléphone générique surgit, montre d'abord un écran verrouillé avec l'heure, puis la vidéo s'affiche dans son écran.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 75,
+    "posterFrame": 50,
+    "previewBackground": "#a9c6f0",
+    "dimensions": {
+      "width": 420,
+      "height": 860
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoUrl": {
+        "__remotion_element_asset": "telephone-video/exemple-personne.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoUrl": "exemple-personne.mp4"
+    },
+    "assets": [
+      {
+        "path": "telephone-video/exemple-personne.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-personne.mp4"
+      }
+    ]
+  },
+  {
     "slug": "texte-empile-mot-a-mot",
     "displayName": "Texte qui s'empile mot à mot",
     "category": "Textes",
@@ -711,6 +1181,85 @@ export const elements: readonly ElementDefinition[] = [
     "dimensions": {
       "width": 900,
       "height": 560
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "texte-en-arc",
+    "displayName": "Texte en arc qui défile",
+    "category": "Textes",
+    "tags": [
+      "arc",
+      "courbe",
+      "texte courbé",
+      "défilement",
+      "glisser",
+      "bandeau",
+      "phrase",
+      "serif",
+      "mouvement"
+    ],
+    "description": "Une phrase posée sur une courbe glisse d'un bord à l'autre de l'écran, comme un bandeau arrondi.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 22,
+    "previewBackground": "#5a5550",
+    "dimensions": {
+      "width": 1000,
+      "height": 360
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "titre-geant-plein-ecran",
+    "displayName": "Titre géant plein écran",
+    "category": "Textes",
+    "tags": [
+      "titre",
+      "géant",
+      "plein écran",
+      "gros texte",
+      "chiffre",
+      "impact",
+      "lignes",
+      "empilé",
+      "affiche",
+      "accroche"
+    ],
+    "description": "Un titre en lettres énormes dont chaque ligne est étirée pour occuper toute la largeur de l'écran, les lignes tombant une à une.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 60,
+    "posterFrame": 30,
+    "previewBackground": "#6b4a3a",
+    "dimensions": {
+      "width": 1000,
+      "height": 920
     },
     "installationMode": "component-owned-sequence",
     "initialProps": null,
@@ -818,6 +1367,63 @@ export const elements: readonly ElementDefinition[] = [
     "dependencies": [],
     "medias": {},
     "assets": []
+  },
+  {
+    "slug": "transition-tourbillon",
+    "displayName": "Transition tourbillon flou",
+    "category": "Transitions",
+    "tags": [
+      "transition",
+      "tourbillon",
+      "rotation",
+      "flou",
+      "flou de mouvement",
+      "whip",
+      "dynamique",
+      "enchaînement",
+      "deux vidéos"
+    ],
+    "description": "La première vidéo tourne, grossit et se brouille de plus en plus vite, puis la seconde arrive en finissant le tour et redevient nette.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 24,
+    "previewBackground": "#f4efe6",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoAUrl": {
+        "__remotion_element_asset": "transition-tourbillon/exemple-video-1.mp4"
+      },
+      "videoBUrl": {
+        "__remotion_element_asset": "transition-tourbillon/exemple-personne.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoAUrl": "exemple-video-1.mp4",
+      "videoBUrl": "exemple-personne.mp4"
+    },
+    "assets": [
+      {
+        "path": "transition-tourbillon/exemple-video-1.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-video-1.mp4"
+      },
+      {
+        "path": "transition-tourbillon/exemple-personne.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-personne.mp4"
+      }
+    ]
   },
   {
     "slug": "video-carte-arrondie",
