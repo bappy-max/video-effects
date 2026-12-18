@@ -79,6 +79,7 @@ import { SonVibreur } from "../elements/son-vibreur/son-vibreur";
 import { SonWhoosh } from "../elements/son-whoosh/son-whoosh";
 import { SonWhooshDoux } from "../elements/son-whoosh-doux/son-whoosh-doux";
 import { SonZhhh } from "../elements/son-zhhh/son-zhhh";
+import { SousTitresMotSurligne } from "../elements/sous-titres-mot-surligne/sous-titres-mot-surligne";
 import { SousTitresMulticolores } from "../elements/sous-titres-multicolores/sous-titres-multicolores";
 import { Surligneur } from "../elements/surligneur/surligneur";
 import { TelephoneVideo } from "../elements/telephone-video/telephone-video";
@@ -172,6 +173,7 @@ export const components: Record<string, React.ComponentType<any>> = {
   "son-whoosh": SonWhoosh,
   "son-whoosh-doux": SonWhooshDoux,
   "son-zhhh": SonZhhh,
+  "sous-titres-mot-surligne": SousTitresMotSurligne,
   "sous-titres-multicolores": SousTitresMulticolores,
   "surligneur": Surligneur,
   "telephone-video": TelephoneVideo,

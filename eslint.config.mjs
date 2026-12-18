@@ -6,7 +6,7 @@ import noGlobalStyles from "./eslint/no-global-styles.mjs";
 import selfContained from "./eslint/self-contained.mjs";
 
 export default [
-  { ignores: [".react-router/**", "build/**"] },
+  { ignores: [".react-router/**", "build/**", "kit-montage/**"] },
   ...makeConfig({ remotionDir: "{elements,remotion}/**" }),
   {
     files: ["elements/**/*.tsx"],

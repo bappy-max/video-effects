@@ -17,6 +17,7 @@ elements/<slug>/
 medias/           fichiers d'exemple neutres (vidéos, photos) utilisés par les effets à médias
 medias/sons/      fichiers des bruitages de la catégorie Sons (partie 4)
 references/       vidéos de référence de la partie 3 (jamais committées)
+kit-montage/      kit pour monter une vidéo avec les effets (voir kit-montage/README.md) ; hors du site
 index.md          liste des effets, générée
 llms.txt          liste des effets pour le site, générée
 ```

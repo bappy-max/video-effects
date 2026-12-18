@@ -1,4 +1,6 @@
 import type React from "react";
+import { useMemo } from "react";
+import { createTikTokStyleCaptions, type Caption } from "@remotion/captions";
 import { loadFont as chargerIndieFlower } from "@remotion/google-fonts/IndieFlower";
 import { loadFont as chargerUnbounded } from "@remotion/google-fonts/Unbounded";
 import { Interactive, useCurrentFrame, useVideoConfig } from "remotion";
@@ -13,27 +15,33 @@ const { fontFamily: policeManuscrite } = chargerIndieFlower("normal", {
 });
 
 type Style = "normal" | "couleur2" | "couleur3" | "manuscrit";
-type Morceau = { readonly texte: string; readonly style: Style };
 
-// Découpe le texte : un morceau par mot, ou par groupe entre crochets « [finir par] ».
-// Marques : *mot* → 2ᵉ couleur, #mot# → 3ᵉ couleur, _mot_ → manuscrit.
-const decouper = (texte: string): Morceau[] =>
-  (texte.match(/\[[^\]]+\]|\S+/g) ?? []).map((brut) => {
-    const groupe = brut.startsWith("[") ? brut.slice(1, -1) : brut;
-    const marque = groupe.match(/^([*#_])(.+)\1$/);
-    const style: Style = !marque
-      ? "normal"
-      : marque[1] === "*"
-        ? "couleur2"
-        : marque[1] === "#"
-          ? "couleur3"
-          : "manuscrit";
-    return { texte: marque ? marque[2] : groupe, style };
-  });
+// Marques possibles dans le texte d'un mot : *mot* → 2ᵉ couleur, #mot# → 3ᵉ couleur, _mot_ → manuscrit.
+// La ponctuation de fin de mot (, . ; :) est retirée : les sous-titres mot à mot s'en passent.
+const lireMot = (brut: string): { texte: string; style: Style } => {
+  const mot = brut.trim().replace(/[,.;:]+$/, "");
+  const marque = mot.match(/^([*#_])(.+)\1$/);
+  if (!marque) {
+    return { texte: mot, style: "normal" };
+  }
+  const style: Style = marque[1] === "*" ? "couleur2" : marque[1] === "#" ? "couleur3" : "manuscrit";
+  return { texte: marque[2], style };
+};
+
+// Transcription d'exemple (aperçu) : un mot toutes les 270 ms. Une espace précède chaque mot sauf le premier.
+const EXEMPLE: Caption[] = "Elle a *toujours* rêvé de _partir_ à l'autre #bout# du monde"
+  .split(" ")
+  .map((mot, index) => ({
+    text: index === 0 ? mot : ` ${mot}`,
+    startMs: 100 + index * 270,
+    endMs: 100 + index * 270 + 250,
+    timestampMs: null,
+    confidence: null,
+  }));
 
 type SousTitresMulticoloresProps = {
-  readonly texte?: string;
-  readonly imagesParMot?: number;
+  readonly captions?: Caption[];
+  readonly regroupement?: number;
   readonly couleur?: string;
   readonly couleur2?: string;
   readonly couleur3?: string;
@@ -44,8 +52,8 @@ type SousTitresMulticoloresProps = {
 };
 
 const SousTitresMulticoloresInner = ({
-  texte = "Elle a *toujours* rêvé de _partir_ [à l'autre] #bout# du monde",
-  imagesParMot = 8,
+  captions = EXEMPLE,
+  regroupement = 0,
   couleur = "#f8d77a",
   couleur2 = "#f49ac1",
   couleur3 = "#8ee8f0",
@@ -55,22 +63,22 @@ const SousTitresMulticoloresInner = ({
   style,
 }: SousTitresMulticoloresProps) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const morceaux = decouper(texte);
-  if (morceaux.length === 0) {
-    return null;
+  const { fps } = useVideoConfig();
+  const ms = (frame / fps) * 1000;
+
+  // Pages de mots : 0 = un mot à la fois ; plus la valeur est grande, plus les mots proches s'affichent ensemble.
+  const { pages } = useMemo(
+    () => createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: Math.max(0, regroupement) }),
+    [captions, regroupement],
+  );
+  const page = pages.find((p) => ms >= p.startMs && ms < p.startMs + p.durationMs);
+  // Pendant un blanc de la voix, le dernier mot ne reste pas plus de 0,6 s.
+  const dernier = page?.tokens[page.tokens.length - 1];
+  if (!page || !dernier || ms > dernier.toMs + 600) {
+    return <div style={{ width: 1000, height: 240, ...style }} />;
   }
 
-  // Si l'effet est raccourci, les mots défilent plus vite pour que le dernier soit lu.
-  const pas = Math.max(1, Math.min(imagesParMot, Math.floor(durationInFrames / morceaux.length)));
-  const morceau = morceaux[Math.min(morceaux.length - 1, Math.floor(frame / pas))];
-  const manuscrit = morceau.style === "manuscrit";
-  const teinte = {
-    normal: couleur,
-    couleur2,
-    couleur3,
-    manuscrit: couleurManuscrit,
-  }[morceau.style];
+  const teintes = { normal: couleur, couleur2, couleur3, manuscrit: couleurManuscrit };
 
   return (
     <div
@@ -78,28 +86,38 @@ const SousTitresMulticoloresInner = ({
         width: 1000,
         height: 240,
         display: "flex",
+        flexWrap: "wrap",
         alignItems: "center",
+        alignContent: "center",
         justifyContent: "center",
+        columnGap: taillePolice * 0.3,
         textAlign: "center",
         ...style,
       }}
     >
-      <div
-        style={{
-          color: teinte,
-          fontFamily: manuscrit ? policeManuscrite : policeGrasse,
-          fontWeight: manuscrit ? 400 : 800,
-          // La manuscrite est plus fine : un peu plus grande, en capitales espacées.
-          fontSize: manuscrit ? taillePolice * 1.1 : taillePolice,
-          textTransform: manuscrit ? "uppercase" : "none",
-          letterSpacing: manuscrit ? taillePolice * 0.12 : taillePolice * -0.02,
-          lineHeight: 1.05,
-          whiteSpace: "nowrap",
-          textShadow: ombre ? "0px 4px 14px rgba(0, 0, 0, 0.35)" : undefined,
-        }}
-      >
-        {morceau.texte}
-      </div>
+      {page.tokens.map((jeton, index) => {
+        const mot = lireMot(jeton.text);
+        const manuscrit = mot.style === "manuscrit";
+        return (
+          <span
+            key={index}
+            style={{
+              color: teintes[mot.style],
+              fontFamily: manuscrit ? policeManuscrite : policeGrasse,
+              fontWeight: manuscrit ? 400 : 800,
+              // La manuscrite est plus fine : un peu plus grande, en capitales espacées.
+              fontSize: manuscrit ? taillePolice * 1.1 : taillePolice,
+              textTransform: manuscrit ? "uppercase" : "none",
+              letterSpacing: manuscrit ? taillePolice * 0.12 : taillePolice * -0.02,
+              lineHeight: 1.05,
+              whiteSpace: "nowrap",
+              textShadow: ombre ? "0px 4px 14px rgba(0, 0, 0, 0.35)" : undefined,
+            }}
+          >
+            {mot.texte}
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -107,18 +125,14 @@ const SousTitresMulticoloresInner = ({
 export const SousTitresMulticolores = Interactive.create({
   Component: SousTitresMulticoloresInner,
   schema: {
-    texte: {
-      type: "string",
-      default: "Elle a *toujours* rêvé de _partir_ [à l'autre] #bout# du monde",
-      description:
-        "Le texte, lu un mot à la fois. *mot* : 2ᵉ couleur ; #mot# : 3ᵉ couleur ; _mot_ : manuscrit ; [deux mots] : ensemble",
-    },
-    imagesParMot: {
+    ...Interactive.captionsSchema,
+    regroupement: {
       type: "number",
-      default: 8,
-      min: 1,
-      integer: true,
-      description: "Images par mot",
+      default: 0,
+      min: 0,
+      max: 3000,
+      step: 50,
+      description: "Regroupement des mots en ms (0 : un mot à la fois)",
       hiddenFromList: true,
     },
     couleur: { type: "color", default: "#f8d77a", description: "Couleur des mots normaux" },

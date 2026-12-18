@@ -4,7 +4,7 @@
 
 Bibliothèque d'effets vidéo Remotion. Chaque effet est un dossier `elements/<slug>/` qui contient le composant `<slug>.tsx`, la fiche `effect.md` (quand l'utiliser, réglages, exemple d'appel) et l'aperçu `preview.mp4`. Pour utiliser un effet dans un autre projet vidéo, suivre `AGENTS.md`.
 
-90 effets.
+91 effets.
 
 La catégorie Sons regroupe des bruitages (clic, whoosh, tampon, notification…) : chaque son s'installe comme un effet, ne dessine rien et se pose sur l'image de l'action ; sa fiche dit à quelle image placer son moment fort. Les fiches des effets visuels citent les sons qui vont avec (« Sons conseillés »).
 
@@ -106,7 +106,8 @@ La catégorie Sons regroupe des bruitages (clic, whoosh, tampon, notification…
 
 | Effet | Tags | Durée | Loopable | Description |
 |---|---|---|---|---|
-| [Sous-titres mot à mot multicolores](elements/sous-titres-multicolores/effect.md) `sous-titres-multicolores` | sous-titres, mot à mot, karaoké, texte, multicolore, manuscrit, reel, tiktok, dynamique, voix off | 3 s | non | Un mot à la fois au centre de l'écran, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme. |
+| [Sous-titres sobres, mot prononcé surligné](elements/sous-titres-mot-surligne/effect.md) `sous-titres-mot-surligne` | sous-titres, transcription, captions, karaoké, mot à mot, sobre, classique, capitales, contour, reel, tiktok, face caméra | 3 s | non | Style de sous-titres calé sur la transcription de la voix : deux à quatre mots en capitales blanches cernées de noir, le mot prononcé en couleur. |
+| [Sous-titres mot à mot multicolores](elements/sous-titres-multicolores/effect.md) `sous-titres-multicolores` | sous-titres, transcription, captions, mot à mot, karaoké, texte, multicolore, manuscrit, reel, tiktok, dynamique, voix off | 3 s | non | Style de sous-titres calé sur la transcription de la voix : un mot à la fois au centre, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme. |
 
 ## Textes
 

@@ -717,6 +717,15 @@ export const RemotionRoot = () => {
         defaultProps={{ slug: "son-zhhh" }}
       />
       <Composition
+        id="sous-titres-mot-surligne"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "sous-titres-mot-surligne" }}
+      />
+      <Composition
         id="sous-titres-multicolores"
         component={ElementPreview}
         width={1080}

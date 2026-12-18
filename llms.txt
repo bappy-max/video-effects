@@ -92,7 +92,8 @@ La catégorie Sons regroupe des bruitages (clic, whoosh, tampon, notification…
 
 ## Sous-titres
 
-- [Sous-titres mot à mot multicolores](https://bappy-max.github.io/video-effects/elements/sous-titres-multicolores.md): Un mot à la fois au centre de l'écran, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme. Tags : sous-titres, mot à mot, karaoké, texte, multicolore, manuscrit, reel, tiktok, dynamique, voix off. Durée : 3 s. Loopable : non.
+- [Sous-titres sobres, mot prononcé surligné](https://bappy-max.github.io/video-effects/elements/sous-titres-mot-surligne.md): Style de sous-titres calé sur la transcription de la voix : deux à quatre mots en capitales blanches cernées de noir, le mot prononcé en couleur. Tags : sous-titres, transcription, captions, karaoké, mot à mot, sobre, classique, capitales, contour, reel, tiktok, face caméra. Durée : 3 s. Loopable : non.
+- [Sous-titres mot à mot multicolores](https://bappy-max.github.io/video-effects/elements/sous-titres-multicolores.md): Style de sous-titres calé sur la transcription de la voix : un mot à la fois au centre, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme. Tags : sous-titres, transcription, captions, mot à mot, karaoké, texte, multicolore, manuscrit, reel, tiktok, dynamique, voix off. Durée : 3 s. Loopable : non.
 
 ## Textes
 

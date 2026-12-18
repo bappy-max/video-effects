@@ -18,5 +18,5 @@
     "rootDirs": [".", ".react-router/types"],
     "module": "ESNext"
   },
-  "exclude": ["remotion.config.ts", "build", "node_modules"]
+  "exclude": ["remotion.config.ts", "build", "node_modules", "kit-montage"]
 }

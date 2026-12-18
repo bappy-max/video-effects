@@ -20,6 +20,12 @@ On peut aussi lui envoyer une vidéo contenant un effet qu'on aime : elle le rec
 Voir la partie 2 de `CLAUDE.md` : lire `index.md` (ou `llms.txt` sur le site), choisir l'effet, puis
 l'installer avec `npx remotion elements use <page-de-l-effet> --composition <id> --yes` ou copier son code.
 
+## Monter une vidéo avec la bibliothèque
+
+Le dossier `kit-montage/` est un kit à installer dans l'app Codex (ou Claude Code) : on y envoie une
+vidéo face caméra et l'IA la monte (coupes, sous-titres, effets, bruitages). Mode d'emploi :
+[`kit-montage/README.md`](kit-montage/README.md).
+
 ## Commandes
 
 ```sh

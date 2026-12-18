@@ -3765,11 +3765,60 @@ export const elements: readonly ElementDefinition[] = [
     ]
   },
   {
+    "slug": "sous-titres-mot-surligne",
+    "displayName": "Sous-titres sobres, mot prononcé surligné",
+    "category": "Sous-titres",
+    "tags": [
+      "sous-titres",
+      "transcription",
+      "captions",
+      "karaoké",
+      "mot à mot",
+      "sobre",
+      "classique",
+      "capitales",
+      "contour",
+      "reel",
+      "tiktok",
+      "face caméra"
+    ],
+    "description": "Style de sous-titres calé sur la transcription de la voix : deux à quatre mots en capitales blanches cernées de noir, le mot prononcé en couleur.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 40,
+    "previewBackground": "#4a5a6a",
+    "dimensions": {
+      "width": 1000,
+      "height": 320
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      },
+      {
+        "name": "@remotion/captions",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "sons": [],
+    "assets": []
+  },
+  {
     "slug": "sous-titres-multicolores",
     "displayName": "Sous-titres mot à mot multicolores",
     "category": "Sous-titres",
     "tags": [
       "sous-titres",
+      "transcription",
+      "captions",
       "mot à mot",
       "karaoké",
       "texte",
@@ -3780,7 +3829,7 @@ export const elements: readonly ElementDefinition[] = [
       "dynamique",
       "voix off"
     ],
-    "description": "Un mot à la fois au centre de l'écran, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme.",
+    "description": "Style de sous-titres calé sur la transcription de la voix : un mot à la fois au centre, en grosses lettres larges, avec des mots en couleur et des mots manuscrits pour le rythme.",
     "loopable": false,
     "width": 1080,
     "height": 1920,
@@ -3798,6 +3847,10 @@ export const elements: readonly ElementDefinition[] = [
     "dependencies": [
       {
         "name": "@remotion/google-fonts",
+        "version": null
+      },
+      {
+        "name": "@remotion/captions",
         "version": null
       }
     ],

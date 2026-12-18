@@ -1,0 +1,31 @@
+{
+  "name": "montage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "preparer": "node scripts/preparer.mjs",
+    "transcrire": "node scripts/transcrire.mjs",
+    "decouper": "node scripts/decouper.mjs",
+    "sous-titres": "node scripts/sous-titres.mjs",
+    "verifier": "node scripts/verifier.mjs",
+    "rendu": "node scripts/rendu.mjs",
+    "lint": "tsc"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/captions": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/install-whisper-cpp": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
