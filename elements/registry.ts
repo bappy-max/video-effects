@@ -25,6 +25,7 @@ export type ElementDefinition = {
   initialProps: ElementInitialProps | null;
   installationProps: ElementInitialProps | null;
   dependencies: readonly ElementDependency[];
+  medias: Readonly<Record<string, string>>;
   assets: readonly ElementAsset[];
 };
 
@@ -57,6 +58,7 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
     "assets": []
   },
   {
@@ -90,6 +92,41 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "fleche-dessinee",
+    "displayName": "Flèche dessinée",
+    "category": "Annotations",
+    "tags": [
+      "flèche",
+      "pointer",
+      "montrer",
+      "dessin",
+      "main levée",
+      "feutre",
+      "stylo",
+      "annotation",
+      "indiquer"
+    ],
+    "description": "Une flèche tracée à main levée qui se dessine puis reçoit sa pointe, pour montrer un détail à l'écran.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 30,
+    "previewBackground": "#f4efe6",
+    "dimensions": {
+      "width": 420,
+      "height": 260
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "medias": {},
     "assets": []
   },
   {
@@ -119,6 +156,47 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "liste-cochee",
+    "displayName": "Liste qui se coche",
+    "category": "Textes",
+    "tags": [
+      "liste",
+      "checklist",
+      "coche",
+      "cocher",
+      "case",
+      "étapes",
+      "tâches",
+      "à faire",
+      "validé",
+      "points"
+    ],
+    "description": "Une liste dont les lignes arrivent une à une et se cochent en vert au fur et à mesure.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 75,
+    "previewBackground": "#f4efe6",
+    "dimensions": {
+      "width": 900,
+      "height": 520
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
     "assets": []
   },
   {
@@ -157,6 +235,81 @@ export const elements: readonly ElementDefinition[] = [
         "version": null
       }
     ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "notification-telephone",
+    "displayName": "Notification de téléphone",
+    "category": "Habillage",
+    "tags": [
+      "notification",
+      "téléphone",
+      "smartphone",
+      "message",
+      "alerte",
+      "bannière",
+      "virement",
+      "paiement",
+      "loyer",
+      "sms"
+    ],
+    "description": "Une bannière de notification générique qui descend du haut avec un léger rebond, puis remonte.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 75,
+    "posterFrame": 35,
+    "previewBackground": "#4c010e",
+    "dimensions": {
+      "width": 960,
+      "height": 220
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "medias": {},
+    "assets": []
+  },
+  {
+    "slug": "surligneur",
+    "displayName": "Surligneur",
+    "category": "Annotations",
+    "tags": [
+      "surligner",
+      "surligneur",
+      "fluo",
+      "stabilo",
+      "marqueur",
+      "mettre en avant",
+      "phrase",
+      "document",
+      "texte"
+    ],
+    "description": "Un coup de surligneur fluo qui passe de gauche à droite sous une phrase ou un mot.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 45,
+    "posterFrame": 30,
+    "previewBackground": "#f4efe6",
+    "dimensions": {
+      "width": 600,
+      "height": 90
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": null,
+    "dependencies": [],
+    "medias": {},
     "assets": []
   },
   {
@@ -195,6 +348,7 @@ export const elements: readonly ElementDefinition[] = [
         "version": null
       }
     ],
+    "medias": {},
     "assets": []
   },
   {
@@ -227,6 +381,7 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
     "assets": []
   },
   {
@@ -259,6 +414,7 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
     "assets": []
   },
   {
@@ -287,6 +443,58 @@ export const elements: readonly ElementDefinition[] = [
     "initialProps": null,
     "installationProps": null,
     "dependencies": [],
+    "medias": {},
     "assets": []
+  },
+  {
+    "slug": "video-carte-arrondie",
+    "displayName": "Vidéo dans une carte arrondie",
+    "category": "Vidéo",
+    "tags": [
+      "vidéo",
+      "carte",
+      "cadre",
+      "coins arrondis",
+      "vignette",
+      "image dans l'image",
+      "fond uni",
+      "reel",
+      "tiktok"
+    ],
+    "description": "Une vidéo posée dans une carte aux coins arrondis, à placer sur un fond uni entre deux lignes de texte.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 45,
+    "previewBackground": "#4c010e",
+    "dimensions": {
+      "width": 720,
+      "height": 560
+    },
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoUrl": {
+        "__remotion_element_asset": "video-carte-arrondie/exemple-video-1.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoUrl": "exemple-video-1.mp4"
+    },
+    "assets": [
+      {
+        "path": "video-carte-arrondie/exemple-video-1.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-video-1.mp4"
+      }
+    ]
   }
 ];

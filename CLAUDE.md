@@ -14,6 +14,7 @@ elements/<slug>/
   <slug>.tsx      le composant (un seul fichier, un seul export)
   effect.md       la fiche : en-tête de métadonnées + texte en français
   preview.mp4     l'aperçu rendu (ne pas l'écrire à la main ; il est committé)
+medias/           fichiers d'exemple neutres (vidéos, photos) utilisés par les effets à médias
 references/       vidéos de référence de la partie 3 (jamais committées)
 index.md          liste des effets, générée
 llms.txt          liste des effets pour le site, générée
@@ -69,8 +70,15 @@ Règles obligatoires (le lint en vérifie une partie) :
   d'une machine à l'autre (Courier New, par exemple, est absente sous Linux et remplacée par une autre).
   Elle se charge dans le fichier avec `loadFont()` de `@remotion/google-fonts/<NomDeLaPolice>` et se
   déclare dans `dependances: @remotion/google-fonts`.
-- **Fichiers (images, sons)** : pas encore gérés par le build. Ne pas en utiliser ; si l'effet en a
-  besoin, le dire à l'utilisateur avant de commencer.
+- **Médias (vidéo, photo, son de l'utilisateur)** : un effet qui affiche le média de l'utilisateur le
+  reçoit par un réglage dont le nom finit par `Url` (`videoUrl`, `photoUrl`…), de type `asset` dans le
+  schéma (`{ type: "asset", assetType: "video", default: undefined, description: "…" }`), **sans
+  valeur par défaut écrite dans le code**, et n'affiche rien tant qu'il est vide. Pour l'aperçu et
+  l'installation, l'effet utilise un **fichier d'exemple** du dossier `medias/` : réutiliser un fichier
+  existant si possible ; sinon en fabriquer un neutre (dégradé, formes simples, texte « VOTRE VIDÉO »),
+  court et léger (moins de 1 Mo). **Jamais** une vidéo de référence, une image trouvée sur Internet,
+  une personne, un logo ou une marque. Déclarer le lien dans la fiche avec la clé `medias`. Un
+  `<Video>` ou un `<Img>` reçoit un `name` (« Vidéo », « Photo ») pour le Studio.
 - **Noms et commentaires en français**, props comprises (`couleur`, `taillePolice`, `duree`…).
 
 Choisir le mode d'installation :
@@ -110,6 +118,7 @@ chacune, pas de guillemets, pas de commentaires), puis le texte de la fiche.
 | `format_apercu` | non | taille de l'aperçu, `1080x1920` par défaut |
 | `props_initiales` | non | props écrites à l'installation, en JSON sur une ligne : `{"fin": 500}` |
 | `dependances` | non | paquets Remotion nécessaires, séparés par des virgules : `@remotion/google-fonts` |
+| `medias` | non | fichier d'exemple de chaque réglage média, séparés par des virgules : `videoUrl=exemple-video-1.mp4` (le fichier est dans `medias/`) |
 
 Puis le texte, avec exactement ces sections :
 
@@ -145,6 +154,10 @@ import { <NomPascal> } from "./<slug>.element";
 <<NomPascal> from={30} durationInFrames={<duree>} <réglages utiles> />
 ```
 ````
+
+Si l'effet a des médias, ajouter dans « Quand l'utiliser » une ligne **Médias** : l'installation
+fournit le fichier d'exemple dans `public/<slug>/`, à remplacer par le sien dans le réglage `…Url`.
+Dans le tableau, le type d'un réglage média est `vidéo` / `photo` / `son` et son défaut `aucun`.
 
 Les valeurs par défaut de la fiche doivent être **exactement** celles du code. En mode `wrapped`,
 l'exemple d'appel place l'effet dans une `<Sequence from={30} durationInFrames={...}>`.
@@ -216,6 +229,12 @@ Le projet vidéo doit être un projet Remotion (sinon en créer un avec `npx cre
 4. **Régler et placer l'effet** en suivant « Exemple d'appel » et le tableau « Réglages » de la fiche :
    `from` et `durationInFrames` pour le moment d'apparition, puis les réglages (texte, couleurs, valeurs).
    Le code copié appartient au projet : on peut l'adapter librement.
+   **Si l'effet affiche une vidéo ou une photo** (clé `medias` de la fiche, section « Médias
+   d'exemple » de la page) : l'installation télécharge un fichier d'exemple neutre dans
+   `public/<slug>/`. Le remplacer par le média de l'utilisateur : copier son fichier dans `public/`
+   et changer le réglage, par exemple `videoUrl={staticFile("ma-video.mp4")}`. Ne jamais livrer une
+   vidéo qui montre encore l'exemple « VOTRE VIDÉO » ; si l'utilisateur n'a pas fourni son média, le
+   lui demander. On peut ensuite supprimer `public/<slug>/`.
 5. Ouvrir le Studio du projet (`npx remotion studio`) et vérifier l'effet à l'endroit voulu.
 
 Pour parcourir la bibliothèque directement dans le Studio d'un projet (menu Browse Elements) :

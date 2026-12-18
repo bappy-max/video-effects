@@ -2,7 +2,7 @@
 // - elements/registry.ts : la liste des effets (métadonnées)
 // - remotion/components.ts et remotion/Root.tsx : les composants et compositions d'aperçu du Studio
 // - index.md et llms.txt : la liste des effets pour les IA (scripts/catalogue.ts)
-// et copie chaque preview.mp4 dans public/previews/ pour le site.
+// et copie chaque preview.mp4 dans public/previews/ et les médias d'exemple dans public/medias/ pour le site.
 // Usage : npm run sync
 import {
   copyFileSync,
@@ -13,7 +13,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { ecrireCatalogue } from "./catalogue.ts";
+import { adresseDuSite, ecrireCatalogue } from "./catalogue.ts";
 
 export type Fiche = {
   slug: string;
@@ -31,11 +31,33 @@ export type Fiche = {
   formatApercu: { width: number; height: number };
   propsInitiales: Record<string, unknown> | null;
   dependances: string[];
+  // Réglage → fichier d'exemple du dossier medias/ (ex. { videoUrl: "exemple-video-1.mp4" }).
+  medias: Record<string, string>;
   composant: string;
   corps: string;
 };
 
 const DOSSIER = path.resolve("elements");
+const MEDIAS = path.resolve("medias");
+
+// « videoUrl=exemple-video-1.mp4, photoUrl=exemple-photo.jpg » → { videoUrl: "…", photoUrl: "…" }
+const lireMedias = (valeur: string | undefined, slug: string) => {
+  const medias: Record<string, string> = {};
+  for (const morceau of (valeur ?? "").split(",")) {
+    if (morceau.trim() === "") continue;
+    const [reglage, fichier] = morceau.split("=").map((texte) => texte.trim());
+    if (!/^[a-z][A-Za-z0-9]*Url$/.test(reglage ?? "") || !fichier) {
+      throw new Error(
+        `${slug}/effect.md : « medias » s'écrit reglageUrl=fichier (ex. videoUrl=exemple-video-1.mp4)`,
+      );
+    }
+    if (!existsSync(path.join(MEDIAS, fichier))) {
+      throw new Error(`${slug}/effect.md : fichier manquant medias/${fichier}`);
+    }
+    medias[reglage] = fichier;
+  }
+  return medias;
+};
 
 const nomDuComposant = (slug: string) =>
   slug
@@ -159,6 +181,7 @@ export const lireFiche = (slug: string): Fiche => {
           .map((nom) => nom.trim())
           .filter(Boolean)
       : [],
+    medias: lireMedias(champs.medias, slug),
     composant,
     corps: bloc[2].trim(),
   };
@@ -176,6 +199,7 @@ const ENTETE =
 
 export const synchroniser = () => {
   const fiches = lireToutesLesFiches();
+  const siteUrl = adresseDuSite();
 
   const definitions = fiches.map((fiche) => ({
     slug: fiche.slug,
@@ -193,9 +217,24 @@ export const synchroniser = () => {
     dimensions: fiche.dimensions,
     installationMode: fiche.mode,
     initialProps: fiche.propsInitiales,
-    installationProps: null,
+    // À l'installation, chaque média d'exemple est téléchargé dans public/<slug>/ du projet
+    // et branché sur son réglage (staticFile) : il suffit ensuite de le remplacer.
+    installationProps:
+      Object.keys(fiche.medias).length === 0
+        ? null
+        : Object.fromEntries(
+            Object.entries(fiche.medias).map(([reglage, fichier]) => [
+              reglage,
+              { __remotion_element_asset: `${fiche.slug}/${fichier}` },
+            ]),
+          ),
     dependencies: fiche.dependances.map((name) => ({ name, version: null })),
-    assets: [],
+    medias: fiche.medias,
+    assets: Object.values(fiche.medias).map((fichier) => ({
+      path: `${fiche.slug}/${fichier}`,
+      type: "url" as const,
+      url: `${siteUrl}/medias/${fichier}`,
+    })),
   }));
 
   writeFileSync(
@@ -226,6 +265,7 @@ export type ElementDefinition = {
   initialProps: ElementInitialProps | null;
   installationProps: ElementInitialProps | null;
   dependencies: readonly ElementDependency[];
+  medias: Readonly<Record<string, string>>;
   assets: readonly ElementAsset[];
 };
 
@@ -281,6 +321,11 @@ ${definitions
       console.warn(
         `Aperçu manquant : elements/${fiche.slug}/preview.mp4 (npm run render-previews)`,
       );
+  }
+
+  mkdirSync("public/medias", { recursive: true });
+  for (const fichier of new Set(fiches.flatMap((f) => Object.values(f.medias)))) {
+    copyFileSync(path.join(MEDIAS, fichier), path.join("public/medias", fichier));
   }
 
   ecrireCatalogue(fiches);

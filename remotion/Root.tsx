@@ -24,6 +24,15 @@ export const RemotionRoot = () => {
         defaultProps={{ slug: "entourage-au-feutre" }}
       />
       <Composition
+        id="fleche-dessinee"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={45}
+        defaultProps={{ slug: "fleche-dessinee" }}
+      />
+      <Composition
         id="fond-motif"
         component={ElementPreview}
         width={1080}
@@ -33,6 +42,15 @@ export const RemotionRoot = () => {
         defaultProps={{ slug: "fond-motif" }}
       />
       <Composition
+        id="liste-cochee"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "liste-cochee" }}
+      />
+      <Composition
         id="mot-fort-annotation"
         component={ElementPreview}
         width={1080}
@@ -40,6 +58,24 @@ export const RemotionRoot = () => {
         fps={30}
         durationInFrames={45}
         defaultProps={{ slug: "mot-fort-annotation" }}
+      />
+      <Composition
+        id="notification-telephone"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={75}
+        defaultProps={{ slug: "notification-telephone" }}
+      />
+      <Composition
+        id="surligneur"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={45}
+        defaultProps={{ slug: "surligneur" }}
       />
       <Composition
         id="texte-empile-mot-a-mot"
@@ -76,6 +112,15 @@ export const RemotionRoot = () => {
         fps={30}
         durationInFrames={30}
         defaultProps={{ slug: "transition-papier-dechire" }}
+      />
+      <Composition
+        id="video-carte-arrondie"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "video-carte-arrondie" }}
       />
     </>
   );

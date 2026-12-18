@@ -6,6 +6,7 @@ out/
 .env.*
 !.env.example
 public/previews/
+public/medias/
 .DS_Store
 public/llms.txt
 references/

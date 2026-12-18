@@ -7,6 +7,8 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use htt
 ## Annotations
 
 - [Entourage au feutre](https://bappy-max.github.io/video-effects/elements/entourage-au-feutre.md): Un cercle tracé à main levée, en deux tours de feutre, qui se dessine autour d'un mot, d'une date ou d'un détail. Tags : cercle, entourer, feutre, stylo, dessin, main levée, surligner, annotation, date. Durée : 1,5 s. Loopable : non.
+- [Flèche dessinée](https://bappy-max.github.io/video-effects/elements/fleche-dessinee.md): Une flèche tracée à main levée qui se dessine puis reçoit sa pointe, pour montrer un détail à l'écran. Tags : flèche, pointer, montrer, dessin, main levée, feutre, stylo, annotation, indiquer. Durée : 1,5 s. Loopable : non.
+- [Surligneur](https://bappy-max.github.io/video-effects/elements/surligneur.md): Un coup de surligneur fluo qui passe de gauche à droite sous une phrase ou un mot. Tags : surligner, surligneur, fluo, stabilo, marqueur, mettre en avant, phrase, document, texte. Durée : 1,5 s. Loopable : non.
 - [Traits d'accent](https://bappy-max.github.io/video-effects/elements/traits-accent.md): Quatre petits traits en éventail, dessinés à la main, qui font « claquer » le mot ou le chiffre placé à côté. Tags : accent, traits, éclat, emphase, chiffre, surprise, dessin, bande dessinée. Durée : 1 s. Loopable : oui.
 
 ## Chiffres
@@ -17,8 +19,13 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use htt
 
 - [Fond à motif](https://bappy-max.github.io/video-effects/elements/fond-motif.md): Un fond plein cadre à rayures verticales ou à pois en quinconce, immobile ou qui défile doucement. Tags : fond, rayures, pois, motif, arrière-plan, papier, pastel, boucle. Durée : 2 s. Loopable : oui.
 
+## Habillage
+
+- [Notification de téléphone](https://bappy-max.github.io/video-effects/elements/notification-telephone.md): Une bannière de notification générique qui descend du haut avec un léger rebond, puis remonte. Tags : notification, téléphone, smartphone, message, alerte, bannière, virement, paiement, loyer, sms. Durée : 2,5 s. Loopable : non.
+
 ## Textes
 
+- [Liste qui se coche](https://bappy-max.github.io/video-effects/elements/liste-cochee.md): Une liste dont les lignes arrivent une à une et se cochent en vert au fur et à mesure. Tags : liste, checklist, coche, cocher, case, étapes, tâches, à faire, validé, points. Durée : 3 s. Loopable : non.
 - [Mot fort et annotation manuscrite](https://bappy-max.github.io/video-effects/elements/mot-fort-annotation.md): Un mot ou un chiffre très gras qui apparaît d'un coup, puis un petit mot manuscrit qui s'accroche en biais en dessous. Tags : titre, mot, chiffre, manuscrit, annotation, calligraphie, emphase, reel, tiktok. Durée : 1,5 s. Loopable : non.
 - [Texte qui s'empile mot à mot](https://bappy-max.github.io/video-effects/elements/texte-empile-mot-a-mot.md): Une phrase qui se construit mot après mot sur plusieurs lignes, en mêlant lettres grasses et mots manuscrits. Tags : texte, mot à mot, phrase, empilement, manuscrit, citation, accroche, reel, tiktok. Durée : 2 s. Loopable : non.
 - [Titre machine à écrire](https://bappy-max.github.io/video-effects/elements/titre-machine-a-ecrire.md): Un titre qui s'écrit lettre par lettre, façon machine à écrire, avec un curseur qui clignote à la fin. Tags : titre, texte, machine à écrire, dactylo, frappe, lettre par lettre, curseur, typewriter. Durée : 3 s. Loopable : non.
@@ -26,4 +33,8 @@ Pour installer un effet dans un projet Remotion : `npx remotion elements use htt
 ## Transitions
 
 - [Transition papier déchiré](https://bappy-max.github.io/video-effects/elements/transition-papier-dechire.md): Une feuille de couleur qui se fissure puis se déchire en trois morceaux qui s'envolent, révélant l'image en dessous. Tags : transition, papier, déchirure, déchiré, révélation, collage, image par image. Durée : 1 s. Loopable : non.
+
+## Vidéo
+
+- [Vidéo dans une carte arrondie](https://bappy-max.github.io/video-effects/elements/video-carte-arrondie.md): Une vidéo posée dans une carte aux coins arrondis, à placer sur un fond uni entre deux lignes de texte. Tags : vidéo, carte, cadre, coins arrondis, vignette, image dans l'image, fond uni, reel, tiktok. Durée : 3 s. Loopable : non.
 

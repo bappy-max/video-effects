@@ -1,5 +1,6 @@
 import { Player } from "@remotion/player";
 import { useMemo } from "react";
+import { withBase } from "../../lib/base";
 import type { ElementDefinition } from "../../elements/registry";
 import { ElementPreview as PreviewComposition } from "../../remotion/ElementPreview";
 
@@ -9,7 +10,7 @@ export const ElementPreview = ({
   definition: ElementDefinition;
 }) => {
   const inputProps = useMemo(
-    () => ({ slug: definition.slug }),
+    () => ({ slug: definition.slug, baseMedias: withBase("medias/") }),
     [definition.slug],
   );
 

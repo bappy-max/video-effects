@@ -76,6 +76,21 @@ export const getElementMarkdown = ({
       `npx remotion elements use ${pageUrl ?? "<url>"} --composition <composition-id> --yes`,
     ),
     `${pageUrl === null ? `Remplacer \`<url>\` par l'adresse complète de la page \`/elements/${definition.slug}\` (l'adresse de ce document sans \`.md\`). ` : ""}Remplacer \`<composition-id>\` par l'identifiant de la composition. La commande installe les dépendances, copie le code dans le projet et ajoute l'effet à la composition. Voir [\`npx remotion elements use\`](https://www.remotion.dev/docs/cli/elements/use.md).`,
+    ...(Object.keys(definition.medias).length === 0
+      ? []
+      : [
+          "## Médias d'exemple",
+          `Cet effet utilise une vidéo ou une image. La commande d'installation télécharge un fichier d'exemple dans \`public/${definition.slug}/\` du projet et le branche sur l'effet. **Le remplacer par son propre fichier** : changer le réglage (\`staticFile("mon-fichier.mp4")\` pour un fichier du dossier \`public/\`, ou une adresse https).`,
+          Object.entries(definition.medias)
+            .map(([reglage, fichier]) => {
+              const asset = definition.assets.find(
+                ({ path }) => path === `${definition.slug}/${fichier}`,
+              );
+              const adresse = asset?.type === "url" ? asset.url : fichier;
+              return `- \`${reglage}\` : exemple \`${fichier}\` (${adresse})`;
+            })
+            .join("\n"),
+        ]),
     "## Installation manuelle",
     `Enregistrer le code ci-dessous sous \`${definition.slug}.element.tsx\` dans le projet Remotion et importer le composant exporté.`,
     installationCommands.length === 0

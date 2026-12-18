@@ -1,8 +1,16 @@
-import { Sequence } from "remotion";
+import { Sequence, staticFile } from "remotion";
 import { elements } from "../elements/registry";
 import { components } from "./components";
 
-export const ElementPreview = ({ slug }: { slug: string }) => {
+// `baseMedias` : adresse du dossier des médias d'exemple sur le site ; dans le Studio et au rendu,
+// ils viennent de public/medias/ (copiés par npm run sync).
+export const ElementPreview = ({
+  slug,
+  baseMedias,
+}: {
+  slug: string;
+  baseMedias?: string;
+}) => {
   const definition = elements.find((element) => element.slug === slug);
   const Component = components[slug];
 
@@ -11,6 +19,17 @@ export const ElementPreview = ({ slug }: { slug: string }) => {
   }
 
   const dimensions = definition.dimensions;
+  const props = {
+    ...(definition.initialProps ?? {}),
+    ...Object.fromEntries(
+      Object.entries(definition.medias).map(([reglage, fichier]) => [
+        reglage,
+        baseMedias === undefined
+          ? staticFile(`medias/${fichier}`)
+          : `${baseMedias}${fichier}`,
+      ]),
+    ),
+  };
 
   return (
     <div
@@ -40,11 +59,11 @@ export const ElementPreview = ({ slug }: { slug: string }) => {
               height: dimensions.height,
             }}
           >
-            <Component {...(definition.initialProps ?? {})} />
+            <Component {...props} />
           </div>
         </Sequence>
       ) : (
-        <Component {...(definition.initialProps ?? {})} />
+        <Component {...props} />
       )}
     </div>
   );
