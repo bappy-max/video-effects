@@ -4,7 +4,7 @@
 
 Bibliothèque d'effets vidéo Remotion. Chaque effet est un dossier `elements/<slug>/` qui contient le composant `<slug>.tsx`, la fiche `effect.md` (quand l'utiliser, réglages, exemple d'appel) et l'aperçu `preview.mp4`. Pour utiliser un effet dans un autre projet vidéo, suivre `AGENTS.md`.
 
-19 effets.
+20 effets.
 
 ## Annotations
 
@@ -58,5 +58,6 @@ Bibliothèque d'effets vidéo Remotion. Chaque effet est un dossier `elements/<s
 | [Arrêt sur image et contour à la craie](elements/arret-sur-image-craie/effect.md) `arret-sur-image-craie` | arrêt sur image, freeze, figer, détourage, contour, craie, autocollant, sticker, présentation, noir et blanc | 2,5 s | non | La vidéo se fige, le fond passe en noir et blanc et le sujet détouré reste en couleur, entouré d'un trait de craie blanche. |
 | [Calque transparent qui défile](elements/calque-transparent-defile/effect.md) `calque-transparent-defile` | double exposition, transparence, superposition, calque, défilement, scroll, fil, écran, fondu, ambiance | 3 s | non | Une seconde vidéo à demi transparente glisse vers le haut par-dessus la première, comme un écran qu'on fait défiler. |
 | [Écran partagé en trois bandes](elements/ecran-partage-trois-bandes/effect.md) `ecran-partage-trois-bandes` | écran partagé, split screen, trois vidéos, bandes, mosaïque, montage, plusieurs plans, comparaison | 3 s | non | Trois vidéos empilées en bandes horizontales, qui glissent l'une après l'autre depuis les côtés. |
+| [Look film ancien](elements/look-film-ancien/effect.md) `look-film-ancien` | vieux film, film ancien, pellicule, rétro, vintage, noir et blanc, sépia, grain, rayures, souvenir, flash-back | 3 s | non | Donne à une vidéo l'aspect d'une vieille pellicule : noir et blanc ou sépia, grain, rayures, poussières, coins sombres et image qui sautille. |
 | [Vidéo dans une carte arrondie](elements/video-carte-arrondie/effect.md) `video-carte-arrondie` | vidéo, carte, cadre, coins arrondis, vignette, image dans l'image, fond uni, reel, tiktok | 3 s | non | Une vidéo posée dans une carte aux coins arrondis, à placer sur un fond uni entre deux lignes de texte. |
 

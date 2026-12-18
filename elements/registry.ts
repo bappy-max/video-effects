@@ -474,6 +474,56 @@ export const elements: readonly ElementDefinition[] = [
     "assets": []
   },
   {
+    "slug": "look-film-ancien",
+    "displayName": "Look film ancien",
+    "category": "Vidéo",
+    "tags": [
+      "vieux film",
+      "film ancien",
+      "pellicule",
+      "rétro",
+      "vintage",
+      "noir et blanc",
+      "sépia",
+      "grain",
+      "rayures",
+      "souvenir",
+      "flash-back"
+    ],
+    "description": "Donne à une vidéo l'aspect d'une vieille pellicule : noir et blanc ou sépia, grain, rayures, poussières, coins sombres et image qui sautille.",
+    "loopable": false,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 90,
+    "posterFrame": 45,
+    "previewBackground": "#f4efe6",
+    "dimensions": null,
+    "installationMode": "component-owned-sequence",
+    "initialProps": null,
+    "installationProps": {
+      "videoUrl": {
+        "__remotion_element_asset": "look-film-ancien/exemple-personne.mp4"
+      }
+    },
+    "dependencies": [
+      {
+        "name": "@remotion/media",
+        "version": null
+      }
+    ],
+    "medias": {
+      "videoUrl": "exemple-personne.mp4"
+    },
+    "assets": [
+      {
+        "path": "look-film-ancien/exemple-personne.mp4",
+        "type": "url",
+        "url": "https://bappy-max.github.io/video-effects/medias/exemple-personne.mp4"
+      }
+    ]
+  },
+  {
     "slug": "mot-derriere-sujet",
     "displayName": "Mot derrière un sujet détouré",
     "category": "Textes",

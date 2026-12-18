@@ -10,6 +10,7 @@ import { EntourageAuFeutre } from "../elements/entourage-au-feutre/entourage-au-
 import { FlecheDessinee } from "../elements/fleche-dessinee/fleche-dessinee";
 import { FondMotif } from "../elements/fond-motif/fond-motif";
 import { ListeCochee } from "../elements/liste-cochee/liste-cochee";
+import { LookFilmAncien } from "../elements/look-film-ancien/look-film-ancien";
 import { MotDerriereSujet } from "../elements/mot-derriere-sujet/mot-derriere-sujet";
 import { MotFortAnnotation } from "../elements/mot-fort-annotation/mot-fort-annotation";
 import { NotificationTelephone } from "../elements/notification-telephone/notification-telephone";
@@ -32,6 +33,7 @@ export const components: Record<string, React.ComponentType<any>> = {
   "fleche-dessinee": FlecheDessinee,
   "fond-motif": FondMotif,
   "liste-cochee": ListeCochee,
+  "look-film-ancien": LookFilmAncien,
   "mot-derriere-sujet": MotDerriereSujet,
   "mot-fort-annotation": MotFortAnnotation,
   "notification-telephone": NotificationTelephone,

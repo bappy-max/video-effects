@@ -96,6 +96,15 @@ export const RemotionRoot = () => {
         defaultProps={{ slug: "liste-cochee" }}
       />
       <Composition
+        id="look-film-ancien"
+        component={ElementPreview}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={90}
+        defaultProps={{ slug: "look-film-ancien" }}
+      />
+      <Composition
         id="mot-derriere-sujet"
         component={ElementPreview}
         width={1080}
